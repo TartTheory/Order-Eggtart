@@ -30,7 +30,7 @@
   gtag('config', 'G-GLZDRJTXR8');
 </script>
 <script src="./support.js"></script>
-<script>window.TT_BUILD=1794969369;</script>
+<script>window.TT_BUILD=1795817275;</script>
 </head>
 <body>
 <noscript><h1>Tart Theory</h1><p>Handcrafted egg tarts inspired by flavors from around the world. Flaky crust, silky custard, baked fresh, new flavors every week. Pre-order online for pickup in Seattle (U District, South Lake Union) and Bellevue. Instagram: @tarttheory.eggtart</p></noscript>
@@ -424,14 +424,14 @@
     <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap">
       <div style="flex:1 1 auto">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px"><div style="font-family:var(--font-body); font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)">{{ t.menuLabel }}</div>
-        <sc-if value="{{ isClosed }}" hint-placeholder-val="">        <span style="display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 11px; background:#ECE9E3; color:#6E6151; font-family:var(--font-body); font-size:11px; font-weight:700; white-space:nowrap; flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>{{ t.closedNotice }}</span></sc-if></div>
+        <sc-if value="{{ isClosed }}" hint-placeholder-val="">        <span style="display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 11px; background:#ECE9E3; color:#6E6151; font-family:var(--font-body); font-size:11px; font-weight:700; white-space:nowrap; flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>{{ pillText }}</span></sc-if></div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
           <h2 style="font-family:var(--font-head); font-weight:var(--head-weight); color:var(--text); font-size:clamp(24px,5vw,46px); margin:0">{{ t.menuTitle }}</h2>
           <div style="{{ menuPillStyle }}">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             <span style="font-family:var(--font-body); font-size:11px; font-weight:700; color:inherit; white-space:nowrap">{{ pillText }}</span>
           </div>
-    <sc-if value="{{ isClosed }}" hint-placeholder-val="">
+    <sc-if value="{{ closedMissedLink }}" hint-placeholder-val="">
       <div style="display:flex; align-items:center; margin:-10px 0 20px">
 
         <button onClick="{{ goClosedNote }}" style="border:none; background:none; padding:0; text-align:left; color:var(--accent); font-family:var(--font-body); font-size:10.5px; font-weight:600; line-height:1.3; cursor:pointer; text-decoration:underline; text-underline-offset:2px; text-align:left">{{ t.missedTitle }}</button>
@@ -534,20 +534,21 @@
               </sc-if>
               <sc-if value="{{ st.closed }}" hint-placeholder-val="">
               <div style="font-family:var(--font-body)">
-                <div id="tt-closed-note" style="font-size:12px; line-height:1.5; font-weight:700; color:var(--muted); margin:2px 0 10px">{{ t.closedNote }}</div>
+                <div id="tt-closed-note"></div><sc-if value="{{ onBreak }}" hint-placeholder-val=""><div style="margin:2px 0 10px; padding:12px 13px; border-radius:12px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); text-align:left"><div style="font-weight:800; font-size:14px; color:var(--text); margin-bottom:4px">{{ t.breakTitle }}</div><div style="color:var(--muted); font-size:12.5px; line-height:1.55">{{ t.breakBody }}</div></div></sc-if>
+                <sc-if value="{{ showClosedNote }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px; line-height:1.5; font-weight:700; color:var(--muted); margin:2px 0 10px">{{ t.closedNote }}</div></sc-if>
                 <div style="display:flex; flex-direction:column; gap:8px">
                   <sc-for list="{{ previewCards }}" as="pv" hint-placeholder-count="2">
                     <div style="background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; opacity:.55; filter:grayscale(1); text-align:left">
-                      <div style="font-weight:800; color:var(--text); font-size:13px">{{ pv.day }} · {{ pv.time }}</div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; color:var(--text); font-size:13px"><span>{{ pv.day }} · {{ pv.time }}</span><sc-if value="{{ pv.off }}" hint-placeholder-val=""><span style="flex:none; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 8px">{{ t.breakSlotTag }}</span></sc-if></div>
                       <div style="color:var(--muted); font-size:11px; line-height:1.35; margin-top:2px">{{ pv.place }}</div>
                     </div>
                   </sc-for>
                 </div>
-                <div style="margin-top:12px; padding:12px 13px; border-radius:12px; background:var(--bg); border:1px dashed #D8D2C6; text-align:left">
+                <sc-if value="{{ showClosedMissed }}" hint-placeholder-val="{{ true }}"><div style="margin-top:12px; padding:12px 13px; border-radius:12px; background:var(--bg); border:1px dashed #D8D2C6; text-align:left">
                   <div style="font-weight:700; font-size:13.5px; color:var(--text); margin-bottom:3px">{{ t.missedTitle }}</div>
                   <div style="color:var(--muted); font-size:12px; line-height:1.55; margin-bottom:10px">{{ t.missedBody }}</div>
                   <button onClick="{{ copyMissed }}" style="{{ missedBtnStyle }}">{{ missedBtnLabel }}</button>
-                </div>
+                </div></sc-if>
               </div>
               </sc-if>
             </sc-if>
@@ -747,20 +748,21 @@
             </sc-if>
             <sc-if value="{{ !hasPickupOptions }}" hint-placeholder-val="">
               <div style="font-family:var(--font-body)">
-                <div style="font-size:12px; line-height:1.5; font-weight:700; color:var(--muted); margin:10px 0 8px">{{ t.closedNote }}</div>
+                <sc-if value="{{ onBreak }}" hint-placeholder-val=""><div style="margin:10px 0 10px; padding:12px 13px; border-radius:12px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); text-align:left"><div style="font-weight:800; font-size:14px; color:var(--text); margin-bottom:4px">{{ t.breakTitle }}</div><div style="color:var(--muted); font-size:12.5px; line-height:1.55">{{ t.breakBody }}</div></div></sc-if>
+                <sc-if value="{{ showClosedNote }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px; line-height:1.5; font-weight:700; color:var(--muted); margin:10px 0 8px">{{ t.closedNote }}</div></sc-if>
                 <div style="display:flex; flex-direction:column; gap:8px">
                   <sc-for list="{{ previewCards }}" as="pv" hint-placeholder-count="2">
                     <div style="background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; opacity:.55; filter:grayscale(1); text-align:left">
-                      <div style="font-weight:800; color:var(--text); font-size:13px">{{ pv.day }} · {{ pv.time }}</div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; color:var(--text); font-size:13px"><span>{{ pv.day }} · {{ pv.time }}</span><sc-if value="{{ pv.off }}" hint-placeholder-val=""><span style="flex:none; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 8px">{{ t.breakSlotTag }}</span></sc-if></div>
                       <div style="color:var(--muted); font-size:11px; line-height:1.35; margin-top:2px">{{ pv.place }}</div>
                     </div>
                   </sc-for>
                 </div>
-                <div style="margin-top:12px; padding:12px 13px; border-radius:12px; background:var(--bg); border:1px dashed #D8D2C6; text-align:left">
+                <sc-if value="{{ showClosedMissed }}" hint-placeholder-val="{{ true }}"><div style="margin-top:12px; padding:12px 13px; border-radius:12px; background:var(--bg); border:1px dashed #D8D2C6; text-align:left">
                   <div style="font-weight:700; font-size:13.5px; color:var(--text); margin-bottom:3px">{{ t.missedTitle }}</div>
                   <div style="color:var(--muted); font-size:12px; line-height:1.55; margin-bottom:10px">{{ t.missedBody }}</div>
                   <button onClick="{{ copyMissed }}" style="{{ missedBtnStyle }}">{{ missedBtnLabel }}</button>
-                </div>
+                </div></sc-if>
               </div>
             </sc-if>
           </div>
@@ -919,7 +921,7 @@
           <span>{{ t.totalLabel }}</span>
           <span>{{ totalLabel }}</span>
         </div>
-        <button disabled style="width:100%; padding:15px; border:none; border-radius:var(--radius-sm); background:#D9D4CB; color:#fff; font-family:var(--font-body); font-weight:700; font-size:15px; cursor:default">{{ t.nextOff }}</button>
+        <button disabled style="width:100%; padding:15px; border:none; border-radius:var(--radius-sm); background:#D9D4CB; color:#fff; font-family:var(--font-body); font-weight:700; font-size:15px; cursor:default">{{ nextOffText }}</button>
       </div>
     </sc-if>
 
@@ -960,9 +962,9 @@ class Component extends DCLogic {
     window.TT_THANKSGIVING = this.THANKSGIVING;
     this.FLAVORS = [
       { id:'persimmon', zh:'柿柿如意挞', en:'Persimmon Egg Tart', tagZh:'秋季限定', tagEn:'Autumn Limited', cardTag:true, descZh:'柿子果肉，丝滑蛋奶馅，千层酥皮。', descEn:'Sweet persimmon, silky egg custard, buttery layered crust.', center:'#F6B04A', edge:'#E08A1E', torched:false, price:6, img:'uploads/top/persimmon.webp' },
-      { id:'lychee', zh:'荔枝奶酪蛋挞', en:'Lychee Cream Cheese Egg Tart', tagZh:null, tagEn:null, descZh:'新鲜荔枝，丝滑奶酪馅，玫瑰花瓣点缀，千层酥皮。', descEn:'Fresh lychee, silky cream cheese, aromatic rose petal, buttery layered crust.', center:'#F6E1DC', edge:'#D99C92', torched:false, price:6, img:'uploads/poster-82d88b98.jpg' },
+      { id:'lychee', zh:'荔枝奶酪蛋挞', en:'Lychee Cream Cheese Egg Tart', tagZh:null, tagEn:null, descZh:'新鲜荔枝，丝滑奶酪馅，玫瑰花瓣点缀，千层酥皮。', descEn:'Fresh lychee, silky cream cheese, aromatic rose petal, buttery layered crust.', center:'#F6E1DC', edge:'#D99C92', torched:false, price:6, img:'uploads/poster-82d88b98.jpg', hideAfter:'2026-11-28T17:00:00' },
       { id:'chestnut', zh:'栗子蛋挞', en:'Chestnut Egg Tart', tagZh:'新品', tagEn:'New', descZh:'栗子，栗子泥，嫩滑蛋奶馅，千层酥皮。', descEn:'Whole chestnut, chestnut puree, silky egg custard, buttery layered crust.', center:'#D4AD78', edge:'#9C7340', torched:false, price:6, img:'uploads/poster-1d724995.jpg' },
-      { id:'corn', zh:'玉米蛋挞', en:'Corn Egg Tart', tagZh:'新品', tagEn:'New', descZh:'烤玉米粒，玉米卡仕达，酥脆挞皮。', descEn:'Grilled corn kernels, sweet corn custard, flaky pastry crust.', center:'#FBE38A', edge:'#E0A92E', torched:true, price:6, img:'uploads/poster-a5c47257.jpg' },
+      { id:'corn', zh:'玉米蛋挞', en:'Corn Egg Tart', tagZh:'新品', tagEn:'New', descZh:'烤玉米粒，玉米卡仕达，酥脆挞皮。', descEn:'Grilled corn kernels, sweet corn custard, flaky pastry crust.', center:'#FBE38A', edge:'#E0A92E', torched:true, price:6, img:'uploads/poster-a5c47257.jpg', hideAfter:'2026-11-28T17:00:00' },
       { id:'osmanthus', zh:'桂花酒酿蛋挞', en:'Osmanthus Rice Wine Egg Tart', tagZh:'新品', tagEn:'New', descZh:'桂花蜜，酒酿，糯米丸子，嫩滑蛋奶馅，千层酥皮。', descEn:'Osmanthus honey, rice wine, glutinous rice balls, silky egg custard, buttery layered crust.', center:'#F0DDA0', edge:'#C08A2E', torched:false, price:6, img:'uploads/poster-05bb7c6c.jpg' },
       { id:'soymilk', zh:'豆乳流心蛋挞', en:'Soy Milk Mochi Egg Tart', tagZh:'新品', tagEn:'New', descZh:'糯米小团子，丝滑豆乳卡仕达，香浓黄豆粉点缀，千层酥皮。', descEn:'Chewy mochi, silky soy milk custard, fragrant soybean powder, buttery layered crust.', center:'#F5E6C8', edge:'#D9B86B', torched:false, price:6, img:'uploads/poster-285abbca.jpg' },
       { id:'porkfloss', zh:'肉松咸蛋黄蛋挞', en:'Pork Floss Salted Egg Tart', tagZh:'新品', tagEn:'New', descZh:'肉松，咸蛋黄酱，海苔点缀，千层酥皮。', descEn:'Pork floss, rich salted egg yolk sauce, seaweed, buttery layered crust.', center:'#F0B15C', edge:'#C97A22', torched:false, price:6, img:'uploads/poster-6c41623c.jpg' },
@@ -1000,6 +1002,10 @@ class Component extends DCLogic {
       { id:'tg-hmart', special:true, date:'2026-11-26', cutoff:'2026-11-24T21:00:00', hideAfter:'2026-11-26T23:59:59', timeZh:'下午1:00\u20131:30', timeEn:'1:00\u20131:30 PM', placeZh:this.HMART_PLACE_ZH, placeEn:this.HMART_PLACE_EN, mapQ:'H Mart Bellevue WA', shortZh:'Bellevue H Mart', shortEn:'Bellevue · H Mart' },
     ];
     this.PICKUP_SKIP = { 'fri-udistrict': ['2026-08-28'], 'fri-slu': ['2026-08-28'] };
+    // Owner away: no pickups at all on these dates. Every slot on them is closed, and until `until` (when the
+    // following week's orders open as usual, Saturday 5 PM) the pickup area shows them greyed out under a
+    // "taking a break" notice instead of the usual "orders open Saturday" note. Remove after it passes.
+    this.PICKUP_BREAK = { dates:['2026-12-04','2026-12-05'], until:'2026-12-05T17:00:00' };
     // Weekly baking cap: total tarts (all flavors combined) allowed for a given
     // pickup week, keyed by the same week label weekLabelFor() produces (i.e.
     // the Sheets tab name for that week). Add/remove/edit entries as capacity
@@ -1024,7 +1030,7 @@ class Component extends DCLogic {
         brandBlurb:'一家只专注做蛋挞的小店。提前下单，扫码付款，温热取走。', wechatLabel:'微信',
         copiedId:'已复制', emptyBagMsg:'你的袋子还是空的，去挑几个蛋挞吧。', sendingOrder:'正在提交订单…', pickupDayLabel:'选择取货时间', pickupOpensNextWeek:'下一周的取货时间将于周六下午 5 点发布，请稍后查看。', soldOutThisWeek:'抱歉，本周的蛋挞名额已订满，请下周再来 :)', lowStockThisWeek:(n)=>'本周只剩 '+n+' 个名额，请减少数量后再试。', copied:'已复制微信号！',
         boxPromo:'优惠活动：任选四颗，仅需 $20！', boxPromoSub:'全口味自由混搭，四颗更划算',
-        cutoffNotice:'周四9点截止下单', closedNotice:'本周预订已截止', nextWeekLabel:'下周取货', opensTag:'周六 5 PM 开放', closedNote:'下周的订单将于本周六下午 5 点开放。', missedTitle:'错过了截止时间，但还想本周取货？', missedBody:'给我们发微信，我们会尽量帮你安排。', missedBtn:'复制微信号', missedLink:'错过截止时间？', menuClosedTitle:'本周预订已截止', menuClosedBody:'你可以先逛逛菜单、把蛋挞加入购物车，下周的订单将于本周六下午 5 点开放。错过了截止时间、但还想本周取货？给我们发微信，我们会尽量帮你安排。', nextOff:'周六 5 PM 开放预订',
+        cutoffNotice:'周四9点截止下单', closedNotice:'本周预订已截止', nextWeekLabel:'下周取货', opensTag:'周六 5 PM 开放', closedNote:'下周的订单将于本周六下午 5 点开放。', breakPill:'12/4–12/5 暂停取货', breakTitle:'12月4日（周五）和 12月5日（周六）暂停取货', breakBody:'小店休息一周，这两天的所有取货时段都已关闭。12月11日（周五）和 12月12日（周六）恢复取货，订单将于 12月5日（周六）下午 5 点开放，到时见！', breakSlotTag:'暂停', breakNextOff:'12/5（周六）下午 5 点开放预订', missedTitle:'错过了截止时间，但还想本周取货？', missedBody:'给我们发微信，我们会尽量帮你安排。', missedBtn:'复制微信号', missedLink:'错过截止时间？', menuClosedTitle:'本周预订已截止', menuClosedBody:'你可以先逛逛菜单、把蛋挞加入购物车，下周的订单将于本周六下午 5 点开放。错过了截止时间、但还想本周取货？给我们发微信，我们会尽量帮你安排。', nextOff:'周六 5 PM 开放预订',
         backToBag:'\u2190 返回购物车', orderReservedTitle:'订单已预留', venmoPayBtn:(t)=>'在 Venmo 支付 '+t, venmoQrNote:'无法跳转到 Venmo？点这里', tlPay:'付款', tlPayText:(t)=>'用 Venmo 支付 '+t+'。', tlSend:'发送截图', tlSendText:(o,n,id)=>'请把订单号截图和付款截图发送至'+n+'，客服确认后即可锁定订单。', tlPickup:'取货', itemsMore:(n)=>'还有 '+n+' 款，点击展开', itemsLess:'收起', tlPickupNote:'我们会在取货当天约提前 30 分钟告知确切的到达时间和停车位置。', tlPickupText:'自取时请出示订单截图，或直接告诉我们你的 Venmo 用户名。', copyVenmo:'复制 Venmo ID', copyChannelWechat:'复制微信号', shotBtn:'保存订单到相册', shotBusy:'生成中…', shotSaved:'已保存至相册', shotHold:'长按图片，选择“存储到相册”。', shotDownload:'下载图片', shotClose:'关闭', ticketSub:'自取订单', careTitle:'保存与加热小贴士', careLines:['当天享用口感最佳。吃不完可放冰箱冷藏2-3天，吃前可复热：','微波炉：先取下锡纸壳，加热 30 秒。','烤箱 / 空气炸锅：无需取下锡纸壳，180°C（350°F）加热 3-5 分钟。'], ticketFoot:'自取时请出示订单截图，或告诉我们你的 Venmo 用户名。', yourOrderNumberLabel:'你的订单号',
         nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'节日限定', tgSlotBadge:'节日限定', hbTitle:'节日礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过节。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
         confirm1:(t)=>'扫描上方二维码支付 '+t+'。', confirm2:(o,w)=>'将订单号 '+o+' 和付款截图发送到微信：'+w+'。', confirm3:(s,tm)=>'在 '+s+'，'+tm+' 取货。出示相册里保存的订单、订单号，或直接告诉我们你的 Venmo 用户名，我们会现场为你核实。' },
@@ -1045,7 +1051,7 @@ class Component extends DCLogic {
         brandBlurb:'A small bakery obsessed with one pastry. Order ahead, pay by QR, collect warm.', wechatLabel:'Instagram',
         copiedId:'Copied', emptyBagMsg:'Your bag is empty. Time to pick some tarts!', sendingOrder:'Sending your order...', pickupDayLabel:'Choose your pickup time', pickupOpensNextWeek:'Next week\'s pickup times open Saturday at 5 PM. Check back soon.', soldOutThisWeek:'Sorry, we\'re sold out this week. Check back next week!', lowStockThisWeek:(n)=>'Only '+n+' left this week. Please lower your quantity.', copied:'WeChat ID copied!',
         boxPromo:'Any 4 for $20!', boxPromoSub:'Mix and match any flavors. Perfect for sharing, or keeping all to yourself. We won\'t judge.',
-        cutoffNotice:'Preorder closes at 9pm Thursdays', closedNotice:'Preorders closed this week', nextWeekLabel:'Next week', opensTag:'Opens Sat 5 PM', closedNote:'Orders for next week open this Saturday at 5 PM. You can pick a slot then.', missedTitle:'Missed the cutoff but still want tarts this week?', missedBody:'Message us on Instagram and we\'ll do our best to fit you in.', missedBtn:'Copy Instagram ID', missedLink:'Missed the cutoff?', menuClosedTitle:'Preorders closed this week', menuClosedBody:'Feel free to browse and fill your bag. Orders for next week open this Saturday at 5 PM. Missed the cutoff but still want tarts this week? Message us on Instagram and we\'ll do our best to fit you in.', nextOff:'Ordering opens Sat 5 PM',
+        cutoffNotice:'Preorder closes at 9pm Thursdays', closedNotice:'Preorders closed this week', nextWeekLabel:'Next week', opensTag:'Opens Sat 5 PM', closedNote:'Orders for next week open this Saturday at 5 PM. You can pick a slot then.', breakPill:'No pickup Dec 4–5', breakTitle:'No pickup Friday 12/4 or Saturday 12/5', breakBody:'We\'re taking a short break, so every pickup slot that weekend is closed. Pickups are back Friday 12/11 and Saturday 12/12, and orders open Saturday 12/5 at 5 PM. See you then!', breakSlotTag:'Closed', breakNextOff:'Ordering opens Sat 12/5 at 5 PM', missedTitle:'Missed the cutoff but still want tarts this week?', missedBody:'Message us on Instagram and we\'ll do our best to fit you in.', missedBtn:'Copy Instagram ID', missedLink:'Missed the cutoff?', menuClosedTitle:'Preorders closed this week', menuClosedBody:'Feel free to browse and fill your bag. Orders for next week open this Saturday at 5 PM. Missed the cutoff but still want tarts this week? Message us on Instagram and we\'ll do our best to fit you in.', nextOff:'Ordering opens Sat 5 PM',
         backToBag:'\u2190 Back to bag', orderReservedTitle:'Order reserved', venmoPayBtn:(t)=>'Pay '+t+' on Venmo', venmoQrNote:'Can\'t open Venmo? Tap here', tlPay:'Pay', tlPayText:(t)=>'Pay '+t+' on Venmo.', tlSend:'Send us your screenshots', tlSendText:(o,n,id)=>'DM us a screenshot of your order and your Venmo payment on '+n+'. We\'ll confirm your order once we see them.', tlPickup:'Pickup', itemsMore:(n)=>'Show '+n+' more', itemsLess:'Show less', tlPickupNote:'On pickup day, we\'ll send the exact arrival time and parking spot about 30 minutes ahead.', tlPickupText:'Show your order screenshot at pickup, or just give us your Venmo name.', copyVenmo:'Copy Venmo ID', copyChannelWechat:'Copy Instagram ID', shotBtn:'Save order to Photos', shotBusy:'Preparing…', shotSaved:'Saved to Photos', shotHold:'Press and hold the image, then tap Save to Photos.', shotDownload:'Download image', shotClose:'Close', ticketSub:'Pickup order', careTitle:'Storing & reheating', careLines:['Egg tarts are best the day you get them. Refrigerate leftovers for up to 3 days. Reheat before serving:','Microwave: Remove the foil cup and heat for 30 seconds.','Oven or air fryer: Leave the foil cup on and bake at 350\u00b0F for 3\u20135 minutes.'], ticketFoot:'Show this at pickup, or just give us your Venmo name.', yourOrderNumberLabel:'Your order number',
         nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'HOLIDAY SPECIAL', tgSlotBadge:'HOLIDAY SPECIAL', hbTitle:'Holiday Gift Boxes', hbSub:'A box of tarts to go with the people you love this holiday.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
         confirm1:(t)=>'Scan the QR above to pay '+t+'.', confirm2:(o,w)=>'Send your order number '+o+' and the payment screenshot to us on Instagram: '+w+'.', confirm3:(s,tm)=>'Collect at '+s+', '+tm+'. Show your saved order, your order number, or just tell us your Venmo name — we\'ll confirm you there.' },
@@ -1162,7 +1168,7 @@ class Component extends DCLogic {
       Object.keys(d.cart).forEach(id => {
         const q = Math.floor(Number(d.cart[id]));
         const HW = this.THANKSGIVING, boxOk = !!HW && new Date(HW.endsISO).getTime() > Date.now() && HW.boxes.some(b => b.id === id); // seasonal boxes only while on sale
-        if ((this.FLAVORS.some(f => f.id === id) || boxOk) && q > 0) out[id] = Math.min(q, 30);
+        if ((this.FLAVORS.some(f => f.id === id && this.flavorShown(f)) || boxOk) && q > 0) out[id] = Math.min(q, 30);
       });
       return out;
     } catch (e) { return {}; }
@@ -1318,7 +1324,7 @@ class Component extends DCLogic {
       }).filter(({ sch, d, cutoff }) => {
         if (now.getTime() > cutoff.getTime()) return false;
         const skip = (this.PICKUP_SKIP && this.PICKUP_SKIP[sch.id]) || [];
-        return !skip.includes(isoDate(d));
+        return !skip.includes(isoDate(d)) && !this.isBreakDate(isoDate(d));
       });
       if (candidates.length > 0) break;
       anchorSat.setDate(anchorSat.getDate() + 7);
@@ -1348,7 +1354,7 @@ class Component extends DCLogic {
         const d = new Date(anchorSat); d.setDate(d.getDate() + (sch.weekday - 6));
         const cutoff = new Date(d); cutoff.setDate(cutoff.getDate()-(sch.cutoffDays||1)); cutoff.setHours(isoDate(d) >= this.CUTOFF_9PM_FROM ? 21 : 22,0,0,0);
         return { ...sch, date:d, cutoff };
-      }).filter(o => now.getTime() <= o.cutoff.getTime() && !(((this.PICKUP_SKIP && this.PICKUP_SKIP[o.id]) || []).includes(isoDate(o.date))));
+      }).filter(o => now.getTime() <= o.cutoff.getTime() && !this.isBreakDate(isoDate(o.date)) && !(((this.PICKUP_SKIP && this.PICKUP_SKIP[o.id]) || []).includes(isoDate(o.date))));
       if (list.length) return list.sort((a,b)=>a.date-b.date).map(o => ({ ...o,
         dateLabelZh: zhWeekday[o.date.getDay()]+' '+(o.date.getMonth()+1)+'月'+o.date.getDate()+'日',
         dateLabelEn: enWeekday[o.date.getDay()]+' '+(o.date.getMonth()+1)+'/'+o.date.getDate() }));
@@ -1356,6 +1362,29 @@ class Component extends DCLogic {
     }
     return [];
   }
+  isBreakDate(iso) { return !!(this.PICKUP_BREAK && this.PICKUP_BREAK.dates.includes(iso)); }
+  // While the PICKUP_BREAK notice is up: every weekly slot on the break dates (shown greyed out), else null.
+  breakPreview() {
+    const B = this.PICKUP_BREAK;
+    if (!B || Date.now() > new Date(B.until).getTime()) return null;
+    const zhWeekday = ['周日','周一','周二','周三','周四','周五','周六'], enWeekday = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const out = [];
+    B.dates.forEach(iso => {
+      const d = new Date(iso + 'T00:00:00');
+      this.PICKUP_SCHEDULE.filter(s => s.weekday === d.getDay()).forEach(s => out.push({ ...s, date:d,
+        dateLabelZh: zhWeekday[d.getDay()]+' '+(d.getMonth()+1)+'月'+d.getDate()+'日',
+        dateLabelEn: enWeekday[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate() }));
+    });
+    return out;
+  }
+  // The break week's slots would normally be released at 5 PM on the Saturday before it; until then the
+  // current week's pickups are still ahead, so the "missed the cutoff" box stays useful.
+  breakWeekReleased() {
+    const B = this.PICKUP_BREAK; if (!B) return false;
+    const sat = new Date(B.dates[0] + 'T00:00:00'); sat.setDate(sat.getDate() + ((6 - sat.getDay() + 7) % 7) - 7); sat.setHours(17,0,0,0);
+    return Date.now() >= sat.getTime();
+  }
+  flavorShown(f) { return !f.hideAfter || Date.now() <= new Date(f.hideAfter).getTime(); }
   selectPickupDay(id) {
     const o = this.computePickupOptions().find(x=>x.id===id);
     if (!o) return;
@@ -1610,7 +1639,7 @@ class Component extends DCLogic {
       ? { width:'390px', maxWidth:'100%', minHeight:'100vh', background:'var(--bg)', boxShadow:'0 0 0 1px var(--line), 0 30px 60px rgba(0,0,0,.25)', overflow:'hidden' }
       : { width:'100%', background:'var(--bg)' };
 
-    const menu = this.FLAVORS.map((f, i) => {
+    const menu = this.FLAVORS.filter(f => this.flavorShown(f)).map((f, i) => {
       const qty = this.state.cart[f.id] || 0;
       const priceLabel = this.money(f.price);
       return { ...f, name: isZh?f.zh:f.en, desc: isZh?f.descZh:f.descEn, tag: isZh?f.tagZh:f.tagEn, cardTag: f.cardTag ? (isZh?f.tagZh:f.tagEn) : null,
@@ -1673,6 +1702,7 @@ class Component extends DCLogic {
     const allOptions = this.computePickupOptions(true); // bookable slots plus greyed-out special slots past their cutoff
     const showMissed = allOptions.some(o => o.closed);
     const hasPickupOptions = pickupOptions.length > 0;
+    const breakSlots = hasPickupOptions ? null : this.breakPreview();
     const selectedPickupId = hasPickupOptions ? (this.state.pickupDayId || pickupOptions[0].id) : null;
     const selectedPickup = hasPickupOptions ? (pickupOptions.find(o=>o.id===selectedPickupId) || pickupOptions[0]) : null;
     const dayOptionsFlat = allOptions.map(o => {
@@ -1772,9 +1802,12 @@ class Component extends DCLogic {
       menuPrev: () => this.scrollMenu(-1), menuNext: () => this.scrollMenu(1),
       isClosed: !hasPickupOptions, goClosedNote: () => this.scrollToMenu('tt-closed-note'),
       menuPillStyle: hasPickupOptions ? { display:'inline-flex', alignItems:'center', gap:'6px', borderRadius:'999px', padding:'6px 12px', flex:'none', background:'var(--accent-soft)', color:'var(--accent)' } : { display:'none' },
-      pillText: hasPickupOptions ? L.cutoffNotice : L.closedNotice,
+      pillText: hasPickupOptions ? L.cutoffNotice : (breakSlots ? L.breakPill : L.closedNotice),
+      onBreak: !!breakSlots, showClosedNote: !breakSlots, showClosedMissed: !breakSlots || !this.breakWeekReleased(),
+      nextOffText: breakSlots ? L.breakNextOff : L.nextOff,
+      closedMissedLink: !hasPickupOptions && (!breakSlots || !this.breakWeekReleased()),
       pillStyle: { display:'inline-flex', alignItems:'center', gap:'6px', borderRadius:'999px', padding:'6px 12px', flex:'none', background: hasPickupOptions ? 'var(--accent-soft)' : '#ECE9E3', color: hasPickupOptions ? 'var(--accent)' : '#6E6151' },
-      previewCards: hasPickupOptions ? [] : this.nextWeekPreview().map(o => ({ day: isZh ? o.dateLabelZh : o.dateLabelEn, time: isZh ? o.timeZh : o.timeEn, place: isZh ? o.placeZh : o.placeEn })),
+      previewCards: hasPickupOptions ? [] : (breakSlots || this.nextWeekPreview()).map(o => ({ day: isZh ? o.dateLabelZh : o.dateLabelEn, time: isZh ? o.timeZh : o.timeEn, place: isZh ? o.placeZh : o.placeEn, off: !!breakSlots })),
       copyMissed: () => this.copyText('missed', isZh ? this.wechat() : this.instagram()),
       missedBtnLabel: this.state.copiedKey === 'missed' ? L.copiedId : L.missedBtn,
       missedBtnStyle: { border:'1.5px solid var(--accent)', background: this.state.copiedKey === 'missed' ? 'var(--accent)' : 'transparent', color: this.state.copiedKey === 'missed' ? 'var(--accent-text)' : 'var(--accent)', fontWeight:'700', fontSize:'12.5px', padding:'7px 14px', borderRadius:'999px', cursor:'pointer', fontFamily:'var(--font-body)' },
