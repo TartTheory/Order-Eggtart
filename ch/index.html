@@ -30,7 +30,7 @@
   gtag('config', 'G-GLZDRJTXR8');
 </script>
 <script src="./support.js"></script>
-<script>window.TT_BUILD=1797476202;</script>
+<script>window.TT_BUILD=1797479469;</script>
 </head>
 <body>
 <noscript><h1>Tart Theory</h1><p>Handcrafted egg tarts inspired by flavors from around the world. Flaky crust, silky custard, baked fresh, new flavors every week. Pre-order online for pickup in Seattle (U District, South Lake Union) and Bellevue. Instagram: @tarttheory.eggtart</p></noscript>
@@ -887,6 +887,7 @@
               <p style="margin-bottom:0">{{ t.tlPickupText }}</p>
             </div>
           </div>
+          <button onClick="{{ startNew }}" style="display:block; width:100%; margin:16px 0 4px; padding:13px; border:1.5px solid var(--accent); background:transparent; color:var(--accent); border-radius:var(--radius-sm); font-family:var(--font-body); font-weight:700; font-size:14px; cursor:pointer">{{ startNewLabel }}</button>
         </div>
       </sc-if>
     </div>
@@ -1043,7 +1044,7 @@ class Component extends DCLogic {
         boxPromo:'优惠活动：任选四颗，仅需 $20！', boxPromoSub:'全口味自由混搭，四颗更划算',
         cutoffNotice:'周四9点截止下单', cutoffNoticeWed:'周三9点截止下单', closedNotice:'本周预订已截止', nextWeekLabel:'下周取货', opensTag:'周六 5 PM 开放', closedNote:'下周的订单将于本周六下午 5 点开放。', breakPill:'12/4–12/5 暂停取货', breakTitle:'12月4日（周五）和 12月5日（周六）暂停取货', breakBody:'小店休息一周，这两天的所有取货时段都已关闭。12月11日（周五）和 12月12日（周六）恢复取货，订单将于 12月5日（周六）下午 5 点开放，到时见！', breakSlotTag:'暂停', breakNextOff:'12/5（周六）下午 5 点开放预订', missedTitle:'错过了截止时间，但还想本周取货？', missedBody:'给我们发微信，我们会尽量帮你安排。', missedBtn:'复制微信号', missedLink:'错过截止时间？', menuClosedTitle:'本周预订已截止', menuClosedBody:'你可以先逛逛菜单、把蛋挞加入购物车，下周的订单将于本周六下午 5 点开放。错过了截止时间、但还想本周取货？给我们发微信，我们会尽量帮你安排。', nextOff:'周六 5 PM 开放预订',
         backToBag:'\u2190 返回购物车', orderReservedTitle:'订单已预留', venmoPayBtn:(t)=>'在 Venmo 支付 '+t, venmoQrNote:'无法跳转到 Venmo？点这里', tlPay:'付款', tlPayText:(t)=>'用 Venmo 支付 '+t+'。', tlSend:'发送截图', tlSendText:(o,n,id)=>'请把订单号截图和付款截图发送至'+n+'，客服确认后即可锁定订单。', tlPickup:'取货', itemsMore:(n)=>'还有 '+n+' 款，点击展开', itemsLess:'收起', tlPickupNote:'我们会在取货当天约提前 30 分钟告知确切的到达时间和停车位置。', tlPickupText:'自取时请出示订单截图，或直接告诉我们你的 Venmo 用户名。', copyVenmo:'复制 Venmo ID', copyChannelWechat:'复制微信号', shotBtn:'保存订单到相册', shotBusy:'生成中…', shotSaved:'已保存至相册', shotHold:'长按图片，选择“存储到相册”。', shotDownload:'下载图片', shotClose:'关闭', ticketSub:'自取订单', careTitle:'保存与加热小贴士', careLines:['当天享用口感最佳。吃不完可放冰箱冷藏2-3天，吃前可复热：','微波炉：先取下锡纸壳，加热 30 秒。','烤箱 / 空气炸锅：无需取下锡纸壳，180°C（350°F）加热 3-5 分钟。'], ticketFoot:'自取时请出示订单截图，或告诉我们你的 Venmo 用户名。', yourOrderNumberLabel:'你的订单号',
-        nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'圣诞限定', tgSlotBadge:'圣诞限定', hbTitle:'圣诞礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过圣诞。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', noDealNote:'此款不享折扣，仍为 $6', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
+        nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'圣诞限定', tgSlotBadge:'圣诞限定', hbTitle:'圣诞礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过圣诞。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', startNewOrder:'开始新订单', noDealNote:'此款不享折扣，仍为 $6', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
         confirm1:(t)=>'扫描上方二维码支付 '+t+'。', confirm2:(o,w)=>'将订单号 '+o+' 和付款截图发送到微信：'+w+'。', confirm3:(s,tm)=>'在 '+s+'，'+tm+' 取货。出示相册里保存的订单、订单号，或直接告诉我们你的 Venmo 用户名，我们会现场为你核实。' },
       en:{ stkFlaky:'Flaky', stkCrispy:'Crispy', stkSilky:'Silky', stkFresh:'Fresh', stkHand:'Handmade', bag:'Bag', ctaHow:'How to order', ingTitle:'INGREDIENTS', receiptDeal:'Any 4 for $20', ingAllergen:'Contains: ', heroTitle:'Handmade egg tarts with flavors from around the world.',  heroTitleA:'Asian fusion\n', heroTitleB:'egg tarts', heroTitleC:'\nevery\nweekend', heroSubtitle:'Flaky crust.\nSilky custard.', heroNote:'Baked fresh daily.\nNew flavors every week.', heroSmall:'Pre-order online \u00b7 Pickup Fridays & Saturdays only', ctaLabel:'View Menu',
         menuLabel:'The menu', menuTitle:'Something for every craving.', add:'Add',
@@ -1064,7 +1065,7 @@ class Component extends DCLogic {
         boxPromo:'Any 4 for $20!', boxPromoSub:'Mix and match any flavors. Perfect for sharing, or keeping all to yourself. We won\'t judge.',
         cutoffNotice:'Preorder closes at 9pm Thursdays', cutoffNoticeWed:'Preorder closes at 9pm Wednesday', closedNotice:'Preorders closed this week', nextWeekLabel:'Next week', opensTag:'Opens Sat 5 PM', closedNote:'Orders for next week open this Saturday at 5 PM. You can pick a slot then.', breakPill:'No pickup Dec 4–5', breakTitle:'No pickup Friday 12/4 or Saturday 12/5', breakBody:'We\'re taking a short break, so every pickup slot that weekend is closed. Pickups are back Friday 12/11 and Saturday 12/12, and orders open Saturday 12/5 at 5 PM. See you then!', breakSlotTag:'Closed', breakNextOff:'Ordering opens Sat 12/5 at 5 PM', missedTitle:'Missed the cutoff but still want tarts this week?', missedBody:'Message us on Instagram and we\'ll do our best to fit you in.', missedBtn:'Copy Instagram ID', missedLink:'Missed the cutoff?', menuClosedTitle:'Preorders closed this week', menuClosedBody:'Feel free to browse and fill your bag. Orders for next week open this Saturday at 5 PM. Missed the cutoff but still want tarts this week? Message us on Instagram and we\'ll do our best to fit you in.', nextOff:'Ordering opens Sat 5 PM',
         backToBag:'\u2190 Back to bag', orderReservedTitle:'Order reserved', venmoPayBtn:(t)=>'Pay '+t+' on Venmo', venmoQrNote:'Can\'t open Venmo? Tap here', tlPay:'Pay', tlPayText:(t)=>'Pay '+t+' on Venmo.', tlSend:'Send us your screenshots', tlSendText:(o,n,id)=>'DM us a screenshot of your order and your Venmo payment on '+n+'. We\'ll confirm your order once we see them.', tlPickup:'Pickup', itemsMore:(n)=>'Show '+n+' more', itemsLess:'Show less', tlPickupNote:'On pickup day, we\'ll send the exact arrival time and parking spot about 30 minutes ahead.', tlPickupText:'Show your order screenshot at pickup, or just give us your Venmo name.', copyVenmo:'Copy Venmo ID', copyChannelWechat:'Copy Instagram ID', shotBtn:'Save order to Photos', shotBusy:'Preparing…', shotSaved:'Saved to Photos', shotHold:'Press and hold the image, then tap Save to Photos.', shotDownload:'Download image', shotClose:'Close', ticketSub:'Pickup order', careTitle:'Storing & reheating', careLines:['Egg tarts are best the day you get them. Refrigerate leftovers for up to 3 days. Reheat before serving:','Microwave: Remove the foil cup and heat for 30 seconds.','Oven or air fryer: Leave the foil cup on and bake at 350\u00b0F for 3\u20135 minutes.'], ticketFoot:'Show this at pickup, or just give us your Venmo name.', yourOrderNumberLabel:'Your order number',
-        nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'CHRISTMAS SPECIAL', tgSlotBadge:'CHRISTMAS SPECIAL', hbTitle:'Christmas Gift Box', hbSub:'A box of tarts to share with the people you love this Christmas.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', noDealNote:'No discount on this one, still $6', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
+        nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'CHRISTMAS SPECIAL', tgSlotBadge:'CHRISTMAS SPECIAL', hbTitle:'Christmas Gift Box', hbSub:'A box of tarts to share with the people you love this Christmas.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', startNewOrder:'Start a new order', noDealNote:'No discount on this one, still $6', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
         confirm1:(t)=>'Scan the QR above to pay '+t+'.', confirm2:(o,w)=>'Send your order number '+o+' and the payment screenshot to us on Instagram: '+w+'.', confirm3:(s,tm)=>'Collect at '+s+', '+tm+'. Show your saved order, your order number, or just tell us your Venmo name — we\'ll confirm you there.' },
     };
     // Customer review screenshots: { src:'uploads/reviews/01.jpg' }. Section stays hidden while this is empty.
@@ -1108,7 +1109,8 @@ class Component extends DCLogic {
       corn:{ zh:'玉米 · 玉米卡仕达 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Corn · Corn custard · Egg · Milk · Heavy whipping cream · Butter' },
     };
     this.THEME_VARS = { '--bg':'#FFFFFF','--surface':'#FAFAF8','--surface-2':'#F4F3F0','--text':'#3A2C1A','--muted':'#94826A','--line':'#ECEAE5','--accent':'#C24F0C','--accent-text':'#FFF8EC','--accent-soft':'#F7DDCB','--font-head':"'Noto Sans SC', 'Hanken Grotesk', system-ui, sans-serif",'--font-body':"'Noto Sans SC', 'Hanken Grotesk', system-ui, sans-serif",'--radius':'16px','--radius-sm':'12px','--head-weight':'600','--head-transform':'none','--head-spacing':'0','--shadow':'0 10px 30px rgba(90,60,20,.12)' };
-    this.state = { cart: this.restoreBag(), hbSize: 4, cartOpen: false, step: 'cart', orderNum: null, lang: this.initialLang(), pickupDayId: null, pickupDaySelectedDate: null, reviewIdx: null, toastMsg: false, copiedWechat: false, copiedHandle: null, orderedQty: null, orderedQtyWeek: null };
+    const savedOrder = this.restoreOrder(); // an order placed on this phone earlier (e.g. before leaving for Venmo)
+    this.state = { cart: savedOrder ? savedOrder.cart : this.restoreBag(), hbSize: 4, cartOpen: !!(savedOrder && savedOrder.fresh), step: savedOrder ? 'done' : 'cart', orderNum: savedOrder ? savedOrder.orderNum : null, snap: savedOrder ? savedOrder.snap : null, lang: this.initialLang(), pickupDayId: savedOrder ? savedOrder.snap.id : null, pickupDaySelectedDate: savedOrder ? savedOrder.snap.dateISO : null, reviewIdx: null, toastMsg: false, copiedWechat: false, copiedHandle: null, orderedQty: null, orderedQtyWeek: null };
     this.trackViewportHeight();
     this.bindReviewKeys();
     this.startReviewDrift();
@@ -1165,7 +1167,7 @@ class Component extends DCLogic {
 
   add(id) {
     this.setState(s => {
-      if (s.step === 'done') return { cart: { [id]: 1 }, step:'cart', orderNum:null };
+      if (s.step === 'done') { this.clearOrder(); return { cart: { [id]: 1 }, step:'cart', orderNum:null, snap:null }; }
       return { cart: { ...s.cart, [id]: (s.cart[id]||0) + 1 } };
     });
   }
@@ -1186,6 +1188,25 @@ class Component extends DCLogic {
       return out;
     } catch (e) { return {}; }
   }
+  // ---- Placed order: kept on this phone so the confirmation (order number, Venmo button, pickup) survives leaving for Venmo and coming back. ----
+  saveOrder(orderNum, sel) {
+    try {
+      const snap = { id:sel.id, dateISO:sel.date.toISOString(), dateLabelZh:sel.dateLabelZh, dateLabelEn:sel.dateLabelEn, timeZh:sel.timeZh, timeEn:sel.timeEn,
+        placeZh:sel.placeZh, placeEn:sel.placeEn, shortZh:sel.shortZh, shortEn:sel.shortEn, mapQ:sel.mapQ || '' };
+      localStorage.setItem('tt_order_v1', JSON.stringify({ orderNum, cart:this.state.cart, snap, ts:Date.now() }));
+    } catch (e) {}
+  }
+  restoreOrder() {
+    try {
+      const raw = localStorage.getItem('tt_order_v1'); if (!raw) return null;
+      const d = JSON.parse(raw);
+      const pickupEnd = d && d.snap ? new Date(d.snap.dateISO).getTime() + 36*3600*1000 : 0; // keep until the day after pickup
+      if (!d || !d.orderNum || !d.cart || !d.snap || Date.now() > pickupEnd || Date.now() - (d.ts || 0) > 7*24*3600*1000) { localStorage.removeItem('tt_order_v1'); return null; }
+      return { orderNum:d.orderNum, cart:d.cart, snap:d.snap, fresh: Date.now() - d.ts < 6*3600*1000 }; // reopen the drawer by itself only for a recent order
+    } catch (e) { return null; }
+  }
+  restoreOrderSnap() { const o = this.restoreOrder(); return o ? o.snap : null; }
+  clearOrder() { try { localStorage.removeItem('tt_order_v1'); } catch (e) {} }
   persistBag() {
     try {
       const keep = this.state.step === 'cart' || this.state.step === 'pickup';
@@ -1197,7 +1218,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   openCart() {
-    this.setState(s => ({ cartOpen:true, step: (s.step==='done' || s.step==='pickup') ? 'cart' : s.step }));
+    this.setState(s => ({ cartOpen:true, step: (s.step==='pickup') ? 'cart' : s.step })); // a placed order stays on screen until the customer starts a new one
     const opts = this.computePickupOptions();
     if (opts[0]) this.fetchOrderedQty(this.weekLabelFor(opts[0].date));
   }
@@ -1419,13 +1440,14 @@ class Component extends DCLogic {
     }
     const bumped = !!(this.state.pickupDaySelectedDate && this.state.pickupDaySelectedDate !== sel.date.toISOString());
     const n = 'TT-' + Math.floor(1000 + Math.random()*9000);
-    this.setState({ step:'sending', orderNum:n, itemsOpen:false, pickupDayId:sel.id, pickupDaySelectedDate:sel.date.toISOString(), toastMsg:false });
+    this.saveOrder(n, sel);
+    this.setState({ step:'sending', orderNum:n, snap:null, itemsOpen:false, pickupDayId:sel.id, pickupDaySelectedDate:sel.date.toISOString(), toastMsg:false });
     this.drawerToTop();
     // Show the spinning tart while the order posts; at least 800ms so it reads, at most 8s so a slow network never blocks payment.
     const minWait = new Promise(r => setTimeout(r, 800));
     const maxWait = new Promise(r => setTimeout(r, 8000));
     Promise.race([Promise.all([this.submitOrderToSheet(n, sel), minWait]), maxWait]).then(() => {
-      this.setState({ step:'done', toastMsg:bumped });
+      this.setState({ step:'done', toastMsg:bumped, snap: this.restoreOrderSnap() });
       if (bumped) setTimeout(()=>this.setState({ toastMsg:false }), 4000);
       this.drawerToTop();
     });
@@ -1603,7 +1625,7 @@ class Component extends DCLogic {
     this.setState({ shotUrl: null });
   }
 
-  startNew() { this.setState({ cart:{}, step:'cart', orderNum:null, cartOpen:false, pickupDayId:null, pickupDaySelectedDate:null, toastMsg:false }); }
+  startNew() { this.clearOrder(); this.setState({ cart:{}, step:'cart', orderNum:null, snap:null, cartOpen:false, pickupDayId:null, pickupDaySelectedDate:null, toastMsg:false }); }
   allergensFor(id, isZh) {
     const k = isZh ? 'zh' : 'en', extra = (this.ALLERGEN_EXTRA[id] || {})[k] || [];
     return this.ALLERGEN_BASE[k].concat(extra).join(isZh ? '\u3001' : ', ');
@@ -1749,8 +1771,9 @@ class Component extends DCLogic {
       if (!g || !g.isGroup || g.dateLabel !== d.dateLabel) { g = { isGroup:true, dateLabel:d.dateLabel, badge:d.badge, rows:[], cardStyle:'background:#FFF6E6; border:1.5px solid #EBCF9E; border-radius:var(--radius-sm); padding:10px 10px 6px; font-family:var(--font-body)' + (d.closed ? '; opacity:.55; filter:grayscale(1)' : '') }; dayOptions.push(g); }
       g.rows.push({ ...d, style: d.closed ? { ...d.rowStyle, cursor:'default' } : d.rowStyle });
     });
-    const pickupPlace = hasPickupOptions ? (isZh ? selectedPickup.placeZh : selectedPickup.placeEn).replace(' · ', '\n') : ''; // detail after the middle dot (e.g. which floor) goes on its own line
-    const pickupTimeText = hasPickupOptions ? (isZh ? (selectedPickup.dateLabelZh+' '+selectedPickup.timeZh) : (selectedPickup.dateLabelEn+' '+selectedPickup.timeEn)) : '';
+    const sp = (this.state.step==='done' && this.state.snap) ? this.state.snap : selectedPickup; // the confirmation shows the slot that was ordered, even after it has closed
+    const pickupPlace = sp ? (isZh ? sp.placeZh : sp.placeEn).replace(' · ', '\n') : ''; // detail after the middle dot (e.g. which floor) goes on its own line
+    const pickupTimeText = sp ? (isZh ? (sp.dateLabelZh+' '+sp.timeZh) : (sp.dateLabelEn+' '+sp.timeEn)) : '';
     const toastMsgText = hasPickupOptions ? (isZh ? ('下单时间已截止，已为你自动调整到下一个可预订日期：'+selectedPickup.dateLabelZh) : ('Order window closed \u2014 we moved your pickup to '+selectedPickup.dateLabelEn+'.')) : '';
     this._ticket = { L, orderNum:this.state.orderNum, when:pickupTimeText, where:pickupPlace,
       items: cartItems.map(ci => ({ qty:ci.qty, name:ci.name, line:ci.lineLabel, img:ci.topImg })), total:this.money(this.total()) };
@@ -1883,7 +1906,7 @@ class Component extends DCLogic {
       copyChanStyle: this.state.copiedKey==='chan' ? { background:'var(--accent)', color:'var(--accent-text)' } : {},
       copyVenmoIcoStyle: { display: this.state.copiedKey==='venmo' ? 'none' : 'inline', color: 'var(--accent)' }, copyVenmoOkStyle: { display: this.state.copiedKey==='venmo' ? 'inline' : 'none' },
       copyChanIcoStyle: { display: this.state.copiedKey==='chan' ? 'none' : 'inline', color: 'var(--accent)' }, copyChanOkStyle: { display: this.state.copiedKey==='chan' ? 'inline' : 'none' },
-      pickupMapUrl: hasPickupOptions ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selectedPickup.mapQ || selectedPickup.placeEn) : '#',
+      pickupMapUrl: sp ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.mapQ || sp.placeEn) : '#',
       ticketItems: (cartItems.length >= 5 && !this.state.itemsOpen) ? cartItems.slice(0, 4) : cartItems,
       itemsBoxStyle: (cartItems.length >= 5 && this.state.itemsOpen) ? { maxHeight:'232px', overflowY:'auto' } : {},
       hasMoreItems: cartItems.length >= 5, toggleItems: () => this.toggleItems(),
@@ -1908,7 +1931,7 @@ class Component extends DCLogic {
       openCart:()=>this.openCart(), closeCart:()=>this.closeCart(),
       goCheckout:()=>this.goCheckout(), backToCart:()=>this.backToCart(),
       browseFromCart:()=>this.browseFromCart(),
-      startNew:()=>this.startNew(), scrollToMenu:()=>this.scrollToMenu(), scrollToHow:()=>this.scrollToHow(),
+      startNew:()=>this.startNew(), startNewLabel: L.startNewOrder, scrollToMenu:()=>this.scrollToMenu(), scrollToHow:()=>this.scrollToHow(),
       toggleLang:()=>this.toggleLang(),
     };
   }
