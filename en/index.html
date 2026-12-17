@@ -30,7 +30,7 @@
   gtag('config', 'G-GLZDRJTXR8');
 </script>
 <script src="./support.js"></script>
-<script>window.TT_BUILD=1795817275;</script>
+<script>window.TT_BUILD=1797475051;</script>
 </head>
 <body>
 <noscript><h1>Tart Theory</h1><p>Handcrafted egg tarts inspired by flavors from around the world. Flaky crust, silky custard, baked fresh, new flavors every week. Pre-order online for pickup in Seattle (U District, South Lake Union) and Bellevue. Instagram: @tarttheory.eggtart</p></noscript>
@@ -133,6 +133,8 @@
   .tt-card .tt-badge { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); }
   .tt-steps h4 { margin: 0 0 4px; font-family: var(--font-body); font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.3; }
   .tt-steps p { margin: 0 0 12px; font-family: var(--font-body); color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.55; }
+  .tt-nd { font-family: var(--font-body); font-size: 11px; font-weight: 700; line-height: 1.35; color: var(--accent); margin-top: 1px; }  /* flavor outside the any-4 deal */
+  .tt-ndm { margin: 4px 6px 0; text-align: center; }
   .tt-clr { display: flex; justify-content: flex-end; margin: 8px 2px 0; }
   .tt-clr button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 4px; border: 0; background: none; font-family: var(--font-body); font-weight: 700; font-size: 12px; cursor: pointer; }
   .tt-stepper { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 14px; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -462,6 +464,7 @@
             <div class="tt-mpop"><img src="{{ item.topImg }}" alt="{{ item.name }}" loading="lazy" /></div>
             <div style="font-family:var(--font-head); font-weight:var(--head-weight); color:var(--text); font-size:16px; line-height:1.25; margin-top:4px; min-height:40px; display:flex; align-items:center; justify-content:center">{{ item.name }}</div>
             <div style="font-family:var(--font-head); color:var(--accent); font-weight:800; font-size:24px; line-height:1.1; margin-top:2px">{{ item.priceLabel }}</div>
+            <sc-if value="{{ item.noDealNote }}" hint-placeholder-val=""><div class="tt-nd tt-ndm">{{ item.noDealNote }}</div></sc-if>
             <sc-if value="{{ item.ingredients }}" hint-placeholder-val="">
               <div class="tt-ilab">
                 <h5>{{ t.ingTitle }}</h5>
@@ -676,6 +679,7 @@
                 <img src="{{ ci.topImg }}" alt="" style="width:34px; height:34px; flex:none; object-fit:contain; filter:drop-shadow(0 2px 3px rgba(60,35,5,.3))" />
                 <div class="tt-rcm">
                   <div class="tt-rcn">{{ ci.name }}</div>
+                  <sc-if value="{{ ci.noDealNote }}" hint-placeholder-val=""><div class="tt-nd">{{ ci.noDealNote }}</div></sc-if>
                   <div class="tt-rcr">
                     <div class="tt-rcs">
                       <button onClick="{{ ci.onDec }}" aria-label="remove">&minus;</button>
@@ -964,6 +968,7 @@ class Component extends DCLogic {
     this.THANKSGIVING.treat = { en:'a treat', zh:'小礼品' }; // the story says only "fixed flavors with a treat"; name the treat here if that ever changes
     window.TT_THANKSGIVING = this.THANKSGIVING;
     this.FLAVORS = [
+      { id:'xmtree', zh:'抹茶圣诞树挞', en:'Matcha Christmas Tree Tart', tagZh:'圣诞限定', tagEn:'Christmas Limited', cardTag:true, boxExtra:1, descZh:'丝滑抹茶甘纳许，草莓，千层酥皮。', descEn:'Silky matcha ganache, strawberry, buttery layered crust.', center:'#B9D17A', edge:'#4E7D35', torched:false, price:6, img:'uploads/top/xmtree.webp' },
       { id:'persimmon', zh:'柿柿如意挞', en:'Persimmon Egg Tart', tagZh:'秋季限定', tagEn:'Autumn Limited', cardTag:true, descZh:'柿子果肉，丝滑蛋奶馅，千层酥皮。', descEn:'Sweet persimmon, silky egg custard, buttery layered crust.', center:'#F6B04A', edge:'#E08A1E', torched:false, price:6, img:'uploads/top/persimmon.webp' },
       { id:'lychee', zh:'荔枝奶酪蛋挞', en:'Lychee Cream Cheese Egg Tart', tagZh:null, tagEn:null, descZh:'新鲜荔枝，丝滑奶酪馅，玫瑰花瓣点缀，千层酥皮。', descEn:'Fresh lychee, silky cream cheese, aromatic rose petal, buttery layered crust.', center:'#F6E1DC', edge:'#D99C92', torched:false, price:6, img:'uploads/poster-82d88b98.jpg', hideAfter:'2026-11-28T17:00:00' },
       { id:'chestnut', zh:'栗子蛋挞', en:'Chestnut Egg Tart', tagZh:'新品', tagEn:'New', descZh:'栗子，栗子泥，嫩滑蛋奶馅，千层酥皮。', descEn:'Whole chestnut, chestnut puree, silky egg custard, buttery layered crust.', center:'#D4AD78', edge:'#9C7340', torched:false, price:6, img:'uploads/poster-1d724995.jpg' },
@@ -1005,6 +1010,9 @@ class Component extends DCLogic {
       { id:'tg-hmart', special:true, date:'2026-11-26', cutoff:'2026-11-24T21:00:00', hideAfter:'2026-11-26T23:59:59', timeZh:'下午1:00\u20131:30', timeEn:'1:00\u20131:30 PM', placeZh:this.HMART_PLACE_ZH, placeEn:this.HMART_PLACE_EN, mapQ:'H Mart Bellevue WA', shortZh:'Bellevue H Mart', shortEn:'Bellevue · H Mart' },
     ];
     this.PICKUP_SKIP = { 'fri-udistrict': ['2026-08-28'], 'fri-slu': ['2026-08-28'] };
+    // Holiday shift: the weekly slots of a date move to another date (same times and places, cutoff counted from the new date).
+    // Christmas 2026: Friday slots on Thu 12/24, Saturday slots on Fri 12/25. Remove after it passes.
+    this.PICKUP_SHIFT = { '2026-12-25':'2026-12-24', '2026-12-26':'2026-12-25' };
     // Owner away: no pickups at all on these dates. Every slot on them is closed, and until `until` (when the
     // following week's orders open as usual, Saturday 5 PM) the pickup area shows them greyed out under a
     // "taking a break" notice instead of the usual "orders open Saturday" note. Remove after it passes.
@@ -1033,9 +1041,9 @@ class Component extends DCLogic {
         brandBlurb:'一家只专注做蛋挞的小店。提前下单，扫码付款，温热取走。', wechatLabel:'微信',
         copiedId:'已复制', emptyBagMsg:'你的袋子还是空的，去挑几个蛋挞吧。', sendingOrder:'正在提交订单…', pickupDayLabel:'选择取货时间', pickupOpensNextWeek:'下一周的取货时间将于周六下午 5 点发布，请稍后查看。', soldOutThisWeek:'抱歉，本周的蛋挞名额已订满，请下周再来 :)', lowStockThisWeek:(n)=>'本周只剩 '+n+' 个名额，请减少数量后再试。', copied:'已复制微信号！',
         boxPromo:'优惠活动：任选四颗，仅需 $20！', boxPromoSub:'全口味自由混搭，四颗更划算',
-        cutoffNotice:'周四9点截止下单', closedNotice:'本周预订已截止', nextWeekLabel:'下周取货', opensTag:'周六 5 PM 开放', closedNote:'下周的订单将于本周六下午 5 点开放。', breakPill:'12/4–12/5 暂停取货', breakTitle:'12月4日（周五）和 12月5日（周六）暂停取货', breakBody:'小店休息一周，这两天的所有取货时段都已关闭。12月11日（周五）和 12月12日（周六）恢复取货，订单将于 12月5日（周六）下午 5 点开放，到时见！', breakSlotTag:'暂停', breakNextOff:'12/5（周六）下午 5 点开放预订', missedTitle:'错过了截止时间，但还想本周取货？', missedBody:'给我们发微信，我们会尽量帮你安排。', missedBtn:'复制微信号', missedLink:'错过截止时间？', menuClosedTitle:'本周预订已截止', menuClosedBody:'你可以先逛逛菜单、把蛋挞加入购物车，下周的订单将于本周六下午 5 点开放。错过了截止时间、但还想本周取货？给我们发微信，我们会尽量帮你安排。', nextOff:'周六 5 PM 开放预订',
+        cutoffNotice:'周四9点截止下单', cutoffNoticeWed:'周三9点截止下单', closedNotice:'本周预订已截止', nextWeekLabel:'下周取货', opensTag:'周六 5 PM 开放', closedNote:'下周的订单将于本周六下午 5 点开放。', breakPill:'12/4–12/5 暂停取货', breakTitle:'12月4日（周五）和 12月5日（周六）暂停取货', breakBody:'小店休息一周，这两天的所有取货时段都已关闭。12月11日（周五）和 12月12日（周六）恢复取货，订单将于 12月5日（周六）下午 5 点开放，到时见！', breakSlotTag:'暂停', breakNextOff:'12/5（周六）下午 5 点开放预订', missedTitle:'错过了截止时间，但还想本周取货？', missedBody:'给我们发微信，我们会尽量帮你安排。', missedBtn:'复制微信号', missedLink:'错过截止时间？', menuClosedTitle:'本周预订已截止', menuClosedBody:'你可以先逛逛菜单、把蛋挞加入购物车，下周的订单将于本周六下午 5 点开放。错过了截止时间、但还想本周取货？给我们发微信，我们会尽量帮你安排。', nextOff:'周六 5 PM 开放预订',
         backToBag:'\u2190 返回购物车', orderReservedTitle:'订单已预留', venmoPayBtn:(t)=>'在 Venmo 支付 '+t, venmoQrNote:'无法跳转到 Venmo？点这里', tlPay:'付款', tlPayText:(t)=>'用 Venmo 支付 '+t+'。', tlSend:'发送截图', tlSendText:(o,n,id)=>'请把订单号截图和付款截图发送至'+n+'，客服确认后即可锁定订单。', tlPickup:'取货', itemsMore:(n)=>'还有 '+n+' 款，点击展开', itemsLess:'收起', tlPickupNote:'我们会在取货当天约提前 30 分钟告知确切的到达时间和停车位置。', tlPickupText:'自取时请出示订单截图，或直接告诉我们你的 Venmo 用户名。', copyVenmo:'复制 Venmo ID', copyChannelWechat:'复制微信号', shotBtn:'保存订单到相册', shotBusy:'生成中…', shotSaved:'已保存至相册', shotHold:'长按图片，选择“存储到相册”。', shotDownload:'下载图片', shotClose:'关闭', ticketSub:'自取订单', careTitle:'保存与加热小贴士', careLines:['当天享用口感最佳。吃不完可放冰箱冷藏2-3天，吃前可复热：','微波炉：先取下锡纸壳，加热 30 秒。','烤箱 / 空气炸锅：无需取下锡纸壳，180°C（350°F）加热 3-5 分钟。'], ticketFoot:'自取时请出示订单截图，或告诉我们你的 Venmo 用户名。', yourOrderNumberLabel:'你的订单号',
-        nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'圣诞限定', tgSlotBadge:'节日限定', hbTitle:'圣诞礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过圣诞。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
+        nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'圣诞限定', tgSlotBadge:'圣诞限定', hbTitle:'圣诞礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过圣诞。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', noDealNote:'此款不享折扣，仍为 $6', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
         confirm1:(t)=>'扫描上方二维码支付 '+t+'。', confirm2:(o,w)=>'将订单号 '+o+' 和付款截图发送到微信：'+w+'。', confirm3:(s,tm)=>'在 '+s+'，'+tm+' 取货。出示相册里保存的订单、订单号，或直接告诉我们你的 Venmo 用户名，我们会现场为你核实。' },
       en:{ stkFlaky:'Flaky', stkCrispy:'Crispy', stkSilky:'Silky', stkFresh:'Fresh', stkHand:'Handmade', bag:'Bag', ctaHow:'How to order', ingTitle:'INGREDIENTS', receiptDeal:'Any 4 for $20', ingAllergen:'Contains: ', heroTitle:'Handmade egg tarts with flavors from around the world.',  heroTitleA:'Asian fusion\n', heroTitleB:'egg tarts', heroTitleC:'\nevery\nweekend', heroSubtitle:'Flaky crust.\nSilky custard.', heroNote:'Baked fresh daily.\nNew flavors every week.', heroSmall:'Pre-order online \u00b7 Pickup Fridays & Saturdays only', ctaLabel:'View Menu',
         menuLabel:'The menu', menuTitle:'Something for every craving.', add:'Add',
@@ -1054,9 +1062,9 @@ class Component extends DCLogic {
         brandBlurb:'A small bakery obsessed with one pastry. Order ahead, pay by QR, collect warm.', wechatLabel:'Instagram',
         copiedId:'Copied', emptyBagMsg:'Your bag is empty. Time to pick some tarts!', sendingOrder:'Sending your order...', pickupDayLabel:'Choose your pickup time', pickupOpensNextWeek:'Next week\'s pickup times open Saturday at 5 PM. Check back soon.', soldOutThisWeek:'Sorry, we\'re sold out this week. Check back next week!', lowStockThisWeek:(n)=>'Only '+n+' left this week. Please lower your quantity.', copied:'WeChat ID copied!',
         boxPromo:'Any 4 for $20!', boxPromoSub:'Mix and match any flavors. Perfect for sharing, or keeping all to yourself. We won\'t judge.',
-        cutoffNotice:'Preorder closes at 9pm Thursdays', closedNotice:'Preorders closed this week', nextWeekLabel:'Next week', opensTag:'Opens Sat 5 PM', closedNote:'Orders for next week open this Saturday at 5 PM. You can pick a slot then.', breakPill:'No pickup Dec 4–5', breakTitle:'No pickup Friday 12/4 or Saturday 12/5', breakBody:'We\'re taking a short break, so every pickup slot that weekend is closed. Pickups are back Friday 12/11 and Saturday 12/12, and orders open Saturday 12/5 at 5 PM. See you then!', breakSlotTag:'Closed', breakNextOff:'Ordering opens Sat 12/5 at 5 PM', missedTitle:'Missed the cutoff but still want tarts this week?', missedBody:'Message us on Instagram and we\'ll do our best to fit you in.', missedBtn:'Copy Instagram ID', missedLink:'Missed the cutoff?', menuClosedTitle:'Preorders closed this week', menuClosedBody:'Feel free to browse and fill your bag. Orders for next week open this Saturday at 5 PM. Missed the cutoff but still want tarts this week? Message us on Instagram and we\'ll do our best to fit you in.', nextOff:'Ordering opens Sat 5 PM',
+        cutoffNotice:'Preorder closes at 9pm Thursdays', cutoffNoticeWed:'Preorder closes at 9pm Wednesday', closedNotice:'Preorders closed this week', nextWeekLabel:'Next week', opensTag:'Opens Sat 5 PM', closedNote:'Orders for next week open this Saturday at 5 PM. You can pick a slot then.', breakPill:'No pickup Dec 4–5', breakTitle:'No pickup Friday 12/4 or Saturday 12/5', breakBody:'We\'re taking a short break, so every pickup slot that weekend is closed. Pickups are back Friday 12/11 and Saturday 12/12, and orders open Saturday 12/5 at 5 PM. See you then!', breakSlotTag:'Closed', breakNextOff:'Ordering opens Sat 12/5 at 5 PM', missedTitle:'Missed the cutoff but still want tarts this week?', missedBody:'Message us on Instagram and we\'ll do our best to fit you in.', missedBtn:'Copy Instagram ID', missedLink:'Missed the cutoff?', menuClosedTitle:'Preorders closed this week', menuClosedBody:'Feel free to browse and fill your bag. Orders for next week open this Saturday at 5 PM. Missed the cutoff but still want tarts this week? Message us on Instagram and we\'ll do our best to fit you in.', nextOff:'Ordering opens Sat 5 PM',
         backToBag:'\u2190 Back to bag', orderReservedTitle:'Order reserved', venmoPayBtn:(t)=>'Pay '+t+' on Venmo', venmoQrNote:'Can\'t open Venmo? Tap here', tlPay:'Pay', tlPayText:(t)=>'Pay '+t+' on Venmo.', tlSend:'Send us your screenshots', tlSendText:(o,n,id)=>'DM us a screenshot of your order and your Venmo payment on '+n+'. We\'ll confirm your order once we see them.', tlPickup:'Pickup', itemsMore:(n)=>'Show '+n+' more', itemsLess:'Show less', tlPickupNote:'On pickup day, we\'ll send the exact arrival time and parking spot about 30 minutes ahead.', tlPickupText:'Show your order screenshot at pickup, or just give us your Venmo name.', copyVenmo:'Copy Venmo ID', copyChannelWechat:'Copy Instagram ID', shotBtn:'Save order to Photos', shotBusy:'Preparing…', shotSaved:'Saved to Photos', shotHold:'Press and hold the image, then tap Save to Photos.', shotDownload:'Download image', shotClose:'Close', ticketSub:'Pickup order', careTitle:'Storing & reheating', careLines:['Egg tarts are best the day you get them. Refrigerate leftovers for up to 3 days. Reheat before serving:','Microwave: Remove the foil cup and heat for 30 seconds.','Oven or air fryer: Leave the foil cup on and bake at 350\u00b0F for 3\u20135 minutes.'], ticketFoot:'Show this at pickup, or just give us your Venmo name.', yourOrderNumberLabel:'Your order number',
-        nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'CHRISTMAS SPECIAL', tgSlotBadge:'HOLIDAY SPECIAL', hbTitle:'Christmas Gift Box', hbSub:'A box of tarts to share with the people you love this Christmas.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
+        nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'CHRISTMAS SPECIAL', tgSlotBadge:'CHRISTMAS SPECIAL', hbTitle:'Christmas Gift Box', hbSub:'A box of tarts to share with the people you love this Christmas.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', noDealNote:'No discount on this one, still $6', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
         confirm1:(t)=>'Scan the QR above to pay '+t+'.', confirm2:(o,w)=>'Send your order number '+o+' and the payment screenshot to us on Instagram: '+w+'.', confirm3:(s,tm)=>'Collect at '+s+', '+tm+'. Show your saved order, your order number, or just tell us your Venmo name — we\'ll confirm you there.' },
     };
     // Customer review screenshots: { src:'uploads/reviews/01.jpg' }. Section stays hidden while this is empty.
@@ -1079,6 +1087,7 @@ class Component extends DCLogic {
     };
     // Short ingredient lines shown under each menu card.
     this.INGREDIENTS = {
+      xmtree:{ zh:'抹茶甘纳许 · 草莓 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Matcha ganache · Strawberry · Egg · Milk · Heavy whipping cream · Butter' },
       original:{ zh:'鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Egg · Milk · Heavy whipping cream · Butter' },
       persimmon:{ zh:'柿子 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Persimmon · Egg · Milk · Heavy whipping cream · Butter' },
       lychee:{ zh:'荔枝 · 奶油奶酪 · 玫瑰花瓣 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Lychee · Cream cheese · Rose petal · Egg · Milk · Heavy whipping cream · Butter' },
@@ -1321,7 +1330,7 @@ class Component extends DCLogic {
       const release = new Date(anchorSat); release.setDate(release.getDate() - 7); release.setHours(17,0,0,0);
       if (now.getTime() < release.getTime()) break; // this block isn't released yet -- nothing to show
       candidates = this.PICKUP_SCHEDULE.map(sch => {
-        const d = new Date(anchorSat); d.setDate(d.getDate() + (sch.weekday - 6));
+        const d = new Date(anchorSat); d.setDate(d.getDate() + (sch.weekday - 6)); const shTo = this.PICKUP_SHIFT && this.PICKUP_SHIFT[isoDate(d)]; if (shTo) d.setTime(new Date(shTo + 'T00:00:00').getTime());
         const cutoff = new Date(d); cutoff.setDate(cutoff.getDate()-(sch.cutoffDays||1)); cutoff.setHours(isoDate(d) >= this.CUTOFF_9PM_FROM ? 21 : 22,0,0,0);
         return { sch, d, cutoff };
       }).filter(({ sch, d, cutoff }) => {
@@ -1339,6 +1348,7 @@ class Component extends DCLogic {
       if (now.getTime() <= hideAt.getTime() && (!closed || includeClosed)) candidates.push({ sch:x, d:new Date(x.date + 'T00:00:00'), cutoff, closed });
     });
     return candidates.map(({ sch, d, cutoff, closed }) => ({ ...sch, date:d, cutoff, closed:!!closed,
+      special: !!sch.special || !!(this.PICKUP_SHIFT && Object.values(this.PICKUP_SHIFT).includes(isoDate(d))), // shifted holiday slots get the holiday pill
       dateLabelZh: zhWeekday[d.getDay()]+' '+(d.getMonth()+1)+'月'+d.getDate()+'日',
       dateLabelEn: enWeekday[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate(),
       cutoffLabelZh: zhWeekday[cutoff.getDay()]+' '+cutoff.getHours()+':00 前下单',
@@ -1354,7 +1364,7 @@ class Component extends DCLogic {
     anchorSat.setDate(anchorSat.getDate() + ((6 - anchorSat.getDay() + 7) % 7));
     for (let week = 0; week < 3; week++) {
       const list = this.PICKUP_SCHEDULE.map(sch => {
-        const d = new Date(anchorSat); d.setDate(d.getDate() + (sch.weekday - 6));
+        const d = new Date(anchorSat); d.setDate(d.getDate() + (sch.weekday - 6)); const shTo = this.PICKUP_SHIFT && this.PICKUP_SHIFT[isoDate(d)]; if (shTo) d.setTime(new Date(shTo + 'T00:00:00').getTime());
         const cutoff = new Date(d); cutoff.setDate(cutoff.getDate()-(sch.cutoffDays||1)); cutoff.setHours(isoDate(d) >= this.CUTOFF_9PM_FROM ? 21 : 22,0,0,0);
         return { ...sch, date:d, cutoff };
       }).filter(o => now.getTime() <= o.cutoff.getTime() && !this.isBreakDate(isoDate(o.date)) && !(((this.PICKUP_SKIP && this.PICKUP_SKIP[o.id]) || []).includes(isoDate(o.date))));
@@ -1612,7 +1622,9 @@ class Component extends DCLogic {
     const list=[]; this.entries().forEach(e=>{ for(let i=0;i<e.qty;i++) list.push(e.f); });
     // Push the cheapest flavor to the back so $20 box-of-4 groups form from
     // full-price items first -- the discount lands where it's worth the most.
-    list.sort((a,b)=>(a.id==='original'?1:0)-(b.id==='original'?1:0));
+    // Tree tarts (boxExtra) go last of all, so they only fill a box when needed: that is always the cheapest grouping.
+    const rank=f=>f.boxExtra?2:(f.id==='original'?1:0);
+    list.sort((a,b)=>rank(a)-rank(b));
     return list;
   }
   boxEntries() { return this.THANKSGIVING.boxes.map(b => ({ b, qty:this.state.cart[b.id]||0 })).filter(e=>e.qty>0); }
@@ -1624,10 +1636,13 @@ class Component extends DCLogic {
     for (let b=0; b<boxes; b++) {
       const seg = units.slice(b*4, b*4+4);
       const segSum = seg.reduce((a,f)=>a+f.price, 0);
-      sum += Math.min(20, segSum);
+      sum += Math.min(this.boxPrice(seg), segSum);
     }
     sum += units.slice(boxes*4).reduce((a,f)=>a+f.price, 0);
     return sum + this.boxTotal();
+  }
+  // Any 4 for $20, plus each flavor's boxExtra (the Christmas tree tart stays $6 inside a box: +$1, so a box with it is $21).
+  boxPrice(seg) { return 20 + seg.reduce((a,f)=>a+(f.boxExtra||0), 0);
   }
   grossTotal() { return this.unitList().reduce((a,f)=>a+f.price, 0) + this.boxTotal(); }
   renderVals() {
@@ -1647,7 +1662,7 @@ class Component extends DCLogic {
       const priceLabel = this.money(f.price);
       return { ...f, name: isZh?f.zh:f.en, desc: isZh?f.descZh:f.descEn, tag: isZh?f.tagZh:f.tagEn, cardTag: f.cardTag ? (isZh?f.tagZh:f.tagEn) : null,
         qty, num: String(i+1).padStart(2,'0'), inCart:qty>0, outCart:qty===0,
-        priceLabel, custardStyle:this.custardStyle(f, '14%'), img:f.img, topImg:'uploads/top/'+f.id+'.webp', ingredients:((this.INGREDIENTS[f.id] || {})[isZh?'zh':'en'] || '').split(' · ').join(isZh?'、':', '), ilistStyle:{ minHeight:(isZh?29:43)+'px' }, allergenLine:L.ingAllergen + this.allergensFor(f.id, isZh), ialStyle:{ minHeight:'13px' },
+        priceLabel, noDealNote: f.boxExtra ? L.noDealNote : '', custardStyle:this.custardStyle(f, '14%'), img:f.img, topImg:'uploads/top/'+f.id+'.webp', ingredients:((this.INGREDIENTS[f.id] || {})[isZh?'zh':'en'] || '').split(' · ').join(isZh?'、':', '), ilistStyle:{ minHeight:(isZh?29:43)+'px' }, allergenLine:L.ingAllergen + this.allergensFor(f.id, isZh), ialStyle:{ minHeight:'13px' },
         onAdd:()=>this.add(f.id), onInc:()=>this.inc(f.id), onDec:()=>this.dec(f.id) };
     });
 
@@ -1655,7 +1670,7 @@ class Component extends DCLogic {
       priceLabel:this.money(e.b.price), perEachLabel: this.money(e.b.price) + L.eachSuffix, lineLabel:this.money(e.b.price*e.qty),
       custardStyle:{}, topImg:e.b.photo || 'uploads/thanksgiving-box.svg',
       onInc:()=>this.inc(e.b.id), onDec:()=>this.dec(e.b.id) }));
-    const cartItems = boxItems.concat(this.entries().map(e => ({ id:e.f.id, name: isZh?e.f.zh:e.f.en, qty:e.qty,
+    const cartItems = boxItems.concat(this.entries().map(e => ({ id:e.f.id, name: isZh?e.f.zh:e.f.en, noDealNote: e.f.boxExtra ? L.noDealNote : '', qty:e.qty,
       priceLabel:this.money(e.f.price), perEachLabel: this.money(e.f.price) + L.eachSuffix, lineLabel:this.money(e.f.price*e.qty),
       custardStyle:this.custardStyle(e.f, '13%'), topImg:'uploads/top/'+e.f.id+'.webp',
       onInc:()=>this.inc(e.f.id), onDec:()=>this.dec(e.f.id) })));
@@ -1665,29 +1680,29 @@ class Component extends DCLogic {
     const gross = this.grossTotal();
     const savings = gross - total;
 
-    const units = this.unitList();
-    const boxesCompleted = Math.floor(qty/4);
-    const fillCount = qty % 4;
-    const showFull = fillCount===0 && qty>0;
+    const units = this.unitList(), dealQty = units.length; // box-of-4 progress counts only deal flavors
+    const boxesCompleted = Math.floor(dealQty/4);
+    const fillCount = dealQty % 4;
+    const showFull = fillCount===0 && dealQty>0;
     const displayFill = showFull ? 4 : fillCount;
     const segStart = showFull ? (boxesCompleted-1)*4 : boxesCompleted*4;
     const segment = units.slice(segStart, segStart+4);
     const boxSlots = Array.from({length:4}, (_,i) => i<displayFill
       ? { filled:true, empty:false, custardStyle:this.custardStyle(segment[i], '20%'), topImg:'uploads/top/'+segment[i].id+'.webp' }
       : { filled:false, empty:true });
-    const boxPriceNow = showFull ? Math.min(20, segment.reduce((a,f)=>a+f.price,0)) : null;
+    const boxPriceNow = showFull ? Math.min(this.boxPrice(segment), segment.reduce((a,f)=>a+f.price,0)) : null;
     const checkoutBoxes = Array.from({length:boxesCompleted}, (_,b) => {
       const segItems = units.slice(b*4,(b*4)+4);
-      return { price: this.money(Math.min(20, segItems.reduce((a,f)=>a+f.price,0))),
+      return { price: this.money(Math.min(this.boxPrice(segItems), segItems.reduce((a,f)=>a+f.price,0))),
         items: segItems.map(f=>({custardStyle:this.custardStyle(f,'20%'), topImg:'uploads/top/'+f.id+'.webp'})) };
     });
     const leftoverUnits = units.slice(boxesCompleted*4).map(f=>({custardStyle:this.custardStyle(f,'20%'), topImg:'uploads/top/'+f.id+'.webp'}));
     const boxesList = [];
     for (let i = 0; i < units.length; i += 4) {
       const g = units.slice(i, i + 4), full = g.length === 4;
-      const boxSum = g.reduce((a, f) => a + f.price, 0), boxSaved = full ? Math.max(0, boxSum - 20) : 0;
+      const boxSum = g.reduce((a, f) => a + f.price, 0), boxSaved = full ? Math.max(0, boxSum - this.boxPrice(g)) : 0;
       boxesList.push({
-        title: full ? (isZh ? '第 ' + (boxesList.length + 1) + ' 盒 \u00b7 ' : 'Box ' + (boxesList.length + 1) + ' \u00b7 ') + this.money(Math.min(20, boxSum)) : (isZh ? '任选四颗 $20' : 'Any 4 for $20'),
+        title: full ? (isZh ? '第 ' + (boxesList.length + 1) + ' 盒 \u00b7 ' : 'Box ' + (boxesList.length + 1) + ' \u00b7 ') + this.money(Math.min(this.boxPrice(g), boxSum)) : (isZh ? '任选四颗 $20' : 'Any 4 for $20'),
         hasSaved: boxSaved > 0, savedLabel: (isZh ? '已省 ' : 'Saved ') + this.money(boxSaved), full,
         slots: [0, 1, 2, 3].map(k => g[k] ? { filled:true, empty:false, topImg:'uploads/top/' + g[k].id + '.webp' } : { filled:false, empty:true }),
         style: {}
@@ -1805,7 +1820,7 @@ class Component extends DCLogic {
       menuPrev: () => this.scrollMenu(-1), menuNext: () => this.scrollMenu(1),
       isClosed: !hasPickupOptions, goClosedNote: () => this.scrollToMenu('tt-closed-note'),
       menuPillStyle: hasPickupOptions ? { display:'inline-flex', alignItems:'center', gap:'6px', borderRadius:'999px', padding:'6px 12px', flex:'none', background:'var(--accent-soft)', color:'var(--accent)' } : { display:'none' },
-      pillText: hasPickupOptions ? L.cutoffNotice : (breakSlots ? L.breakPill : L.closedNotice),
+      pillText: hasPickupOptions ? (pickupOptions.length && pickupOptions.every(o => o.cutoff && o.cutoff.getDay() === 3) ? L.cutoffNoticeWed : L.cutoffNotice) : (breakSlots ? L.breakPill : L.closedNotice),
       onBreak: !!breakSlots, showClosedNote: !breakSlots, showClosedMissed: !breakSlots || !this.breakWeekReleased(),
       nextOffText: breakSlots ? L.breakNextOff : L.nextOff,
       closedMissedLink: !hasPickupOptions && (!breakSlots || !this.breakWeekReleased()),

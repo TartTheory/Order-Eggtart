@@ -22,6 +22,7 @@ var FLAVORS = [
   { id: 'corn', name: 'Corn Egg Tart', price: 6 },
   // Christmas gift box (fixed flavors, limited). `until` hides them from the Add Manual Order
   // form automatically from that date on; past orders and the summary are not affected.
+  { id: 'xmtree', name: 'Matcha Christmas Tree Tart', price: 6, until: '2026-12-26' }, // in the any-4 deal it counts as $6 (+$1, so that box is $21)
   { id: 'xmbox4', name: 'Christmas Box of 4', price: 25, until: '2026-12-25' }
 ];
 

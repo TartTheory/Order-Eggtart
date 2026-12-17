@@ -86,15 +86,15 @@
         var price = parseFloat(el.dataset.price);
         if (el.id.indexOf('qty_xmbox') === 0) { fixed += qty * price; return; }
         var isOriginal = el.id === 'qty_original';
-        for (var i = 0; i < qty; i++) units.push({ price: price, original: isOriginal });
+        for (var i = 0; i < qty; i++) units.push({ price: price, original: isOriginal, extra: el.id === 'qty_xmtree' ? 1 : 0 }); // tree tart: +$1 in a box
       });
-      units.sort(function (a, b) { return (a.original ? 1 : 0) - (b.original ? 1 : 0); });
+      units.sort(function (a, b) { var r = function (f) { return f.extra ? 2 : (f.original ? 1 : 0); }; return r(a) - r(b); });
       var boxes = Math.floor(units.length / 4);
       var sum = 0;
       for (var b = 0; b < boxes; b++) {
         var seg = units.slice(b * 4, b * 4 + 4);
         var segSum = seg.reduce(function (a, f) { return a + f.price; }, 0);
-        sum += Math.min(20, segSum);
+        sum += Math.min(20 + seg.reduce(function (a, f) { return a + f.extra; }, 0), segSum);
       }
       sum += units.slice(boxes * 4).reduce(function (a, f) { return a + f.price; }, 0);
       return sum + fixed;
