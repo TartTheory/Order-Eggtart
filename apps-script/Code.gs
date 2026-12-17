@@ -4,7 +4,7 @@ var COL = { TIMESTAMP: 1, ORDER_NUM: 2, ITEMS: 3, TOTAL: 4, PAID_VENMO: 5, AMOUN
 // Keep in sync with the FLAVORS array in index.html.
 var FLAVORS = [
   { id: 'original', name: 'Original Portuguese Style', price: 4 },
-  { id: 'lychee', name: 'Lychee Cream Cheese Eggtart', price: 6 },
+  { id: 'lychee', name: 'Lychee Cream Cheese Eggtart', price: 6, until: '2026-11-29' }, // off the website menu after 11/28
   { id: 'persimmon', name: 'Persimmon Egg Tart', price: 6 },
   { id: 'matcha', name: 'Matcha Red Bean Tart', price: 6 },
   { id: 'matchamochi', name: 'Matcha Chocolate Mochi Tart', price: 6 },
@@ -19,7 +19,7 @@ var FLAVORS = [
   { id: 'lavachoc', name: 'Lava Chocolate Egg Tart', price: 6 },
   { id: 'chestnut', name: 'Chestnut Egg Tart', price: 6 },
   { id: 'lavacheese', name: 'Lava Cheese Tart', price: 6 },
-  { id: 'corn', name: 'Corn Egg Tart', price: 6 },
+  { id: 'corn', name: 'Corn Egg Tart', price: 6, until: '2026-11-29' }, // off the website menu after 11/28
   // Christmas gift box (fixed flavors, limited). `until` hides them from the Add Manual Order
   // form automatically from that date on; past orders and the summary are not affected.
   { id: 'xmtree', name: 'Matcha Christmas Tree Tart', price: 6, until: '2026-12-26' }, // in the any-4 deal it counts as $6 (+$1, so that box is $21)
