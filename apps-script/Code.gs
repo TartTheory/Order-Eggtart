@@ -20,10 +20,9 @@ var FLAVORS = [
   { id: 'chestnut', name: 'Chestnut Egg Tart', price: 6 },
   { id: 'lavacheese', name: 'Lava Cheese Tart', price: 6 },
   { id: 'corn', name: 'Corn Egg Tart', price: 6 },
-  // Holiday gift boxes (fixed flavors, limited). `until` hides them from the Add Manual Order
+  // Christmas gift box (fixed flavors, limited). `until` hides them from the Add Manual Order
   // form automatically from that date on; past orders and the summary are not affected.
-  { id: 'tgbox4', name: 'Holiday Box of 4', price: 25, until: '2026-11-26' },
-  { id: 'tgbox6', name: 'Holiday Box of 6', price: 35, until: '2026-11-26' }
+  { id: 'xmbox4', name: 'Christmas Box of 4', price: 25, until: '2026-12-25' }
 ];
 
 // The flavors/boxes that are currently on sale (limited items drop off after their `until` date).

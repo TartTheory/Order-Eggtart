@@ -30,7 +30,7 @@
   gtag('config', 'G-GLZDRJTXR8');
 </script>
 <script src="./support.js"></script>
-<script>window.TT_BUILD=1794969369;</script>
+<script>window.TT_BUILD=1795817275;</script>
 </head>
 <body>
 <noscript><h1>Tart Theory</h1><p>Handcrafted egg tarts inspired by flavors from around the world. Flaky crust, silky custard, baked fresh, new flavors every week. Pre-order online for pickup in Seattle (U District, South Lake Union) and Bellevue. Instagram: @tarttheory.eggtart</p></noscript>
@@ -234,20 +234,23 @@
   .tt-ht:nth-child(3) img { transform: scaleX(-1) !important; }
   /* Thanksgiving gift boxes (limited) */
   /* fall ingredients (leaves, cranberries, pecans, cinnamon, acorns) straddle the top and bottom edges so the dark section blends into the white page */
-  .tt-tge { position: absolute; left: 0; right: 0; height: 40px; background: url(uploads/thanksgiving-edge.svg) repeat-x 0 0 / 360px 40px; pointer-events: none; z-index: 3; }
+  .tt-tge { position: absolute; left: 0; right: 0; height: 40px; background: url(uploads/christmas-edge.svg) repeat-x 0 0 / 360px 40px; pointer-events: none; z-index: 3; }
   .tt-tget { top: -20px; }
   .tt-tgeb { bottom: -20px; background-position: -140px 0; }
-  .tt-tg { background: #2B1B12; color: #fff; position: relative; padding: 30px 16px 60px; --hwo: 320px; }
+  .tt-tg { background: #143326; color: #fff; position: relative; padding: 30px 16px 60px; --hwo: 320px; --accent: #C8202F; overflow-x: clip; }
+  /* Christmas: a light dusting of snow behind the content */
+  .tt-tg::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(circle, rgba(255,255,255,.55) 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.35) 1px, transparent 1.4px); background-size: 46px 46px, 29px 29px; background-position: 0 0, 13px 19px; }
+  .tt-tgi { position: relative; }
   .tt-tgi { max-width: 440px; margin: 0 auto; }
   .tt-tgtop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .tt-tgtag { background: var(--accent); color: #fff; font-family: var(--font-body); font-weight: 800; font-size: 10.5px; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; }
   .tt-tgend { font-family: var(--font-body); font-weight: 700; font-size: 11.5px; color: #F2B04C; }
   .tt-tg h2 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 8.6vw, 44px); line-height: 1; margin: 8px 0 12px; letter-spacing: 0; color: #fff; }
   [data-lang="zh"] .tt-tg h2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 900; text-transform: none; font-size: clamp(28px, 8vw, 40px); }
-  .tt-tgsub { margin: 0 0 14px; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: #d8cfc6; }
-  .tt-tgcard { background: #3A2518; border-radius: 20px; overflow: hidden; padding-bottom: 10px; }
+  .tt-tgsub { margin: 0 0 14px; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: #D4E2D9; }
+  .tt-tgcard { background: #1C4433; border-radius: 20px; overflow: hidden; padding-bottom: 10px; }
   /* story player */
-  .tt-tgst { position: relative; aspect-ratio: 1 / 1; width: 100%; background: #1c110b; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .tt-tgst { position: relative; aspect-ratio: 1 / 1; width: 100%; background: #0E2519; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .tt-tgbars { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 4px; z-index: 5; }
   .tt-tgbars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
   .tt-tgbars i b { display: block; height: 100%; width: 0; background: #fff; }
@@ -256,7 +259,7 @@
   .tt-tgcap { display: none !important; }  /* the description sits under the picture (#tt-tgdesc), not on it */
   .tt-tgdesc { padding: 14px 16px 2px; min-height: 86px; box-sizing: border-box; }
   .tt-tgdesc b { display: block; font-family: var(--font-body); font-weight: 800; font-size: 15px; color: #FFF3DF; margin-bottom: 4px; }
-  .tt-tgdesc p { margin: 0; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: #e8dfd6; }
+  .tt-tgdesc p { margin: 0; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: #E2ECE5; }
   .tt-tgdesc.big p { text-wrap: balance; font-size: 15px; font-weight: 800; line-height: 1.4; color: #FFF3DF; }  /* the box intro is the headline on the first slide */
   .tt-tgst.pst .tt-tgcap { display: none; }  /* photo slides carry their own labels, so no caption on them */
   .tt-tgsl .tt-tgph { position: absolute; inset: 0; overflow: hidden; }
@@ -266,14 +269,14 @@
   .tt-tgsl img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .tt-tgsl img.cut { mix-blend-mode: screen; }
   .tt-tgsl .tt-tggrid { height: 100%; max-width: 100%; width: auto; }
-  .tt-tggrid { position: relative; display: grid; gap: 4px; padding: 10px; background: #2B1B12; border-radius: 12px; }
+  .tt-tggrid { position: relative; display: grid; gap: 4px; padding: 10px; background: #143326; border-radius: 12px; }
   .tt-tggrid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
   .tt-tgrib { position: absolute; left: 0; right: 0; top: 50%; height: 7px; margin-top: -3px; background: var(--accent); }
-  .tt-tgcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 12px; background: linear-gradient(transparent, rgba(20,10,5,.92) 45%); z-index: 4; pointer-events: none; }
+  .tt-tgcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 12px; background: linear-gradient(transparent, rgba(8,24,16,.92) 45%); z-index: 4; pointer-events: none; }
   .tt-tgcap small { color: #F2B04C; font-family: var(--font-body); font-weight: 800; font-size: 10.5px; letter-spacing: .1em; }
   .tt-tgcap b { display: block; font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 20px; margin: 3px 0 4px; letter-spacing: .01em; }
   [data-lang="zh"] .tt-tgcap b { font-family: 'Noto Sans SC', sans-serif; font-weight: 900; text-transform: none; font-size: 19px; }
-  .tt-tgcap p { margin: 0; font-family: var(--font-body); font-size: 12.5px; line-height: 1.4; color: #e8dfd6; }
+  .tt-tgcap p { margin: 0; font-family: var(--font-body); font-size: 12.5px; line-height: 1.4; color: #E2ECE5; }
   .tt-tgzl, .tt-tgzr { position: absolute; top: 0; bottom: 0; z-index: 3; cursor: pointer; }
   .tt-tgzl { left: 0; width: 24%; } .tt-tgzr { right: 0; width: 24%; }
   .tt-tgze { position: absolute; top: 0; bottom: 0; left: 24%; right: 24%; z-index: 3; cursor: zoom-in; }
@@ -290,19 +293,21 @@
   .tt-tgpl { position: absolute; right: 8px; top: 18px; z-index: 6; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; border: 1px solid rgba(255,255,255,.25); cursor: pointer; font-size: 12px; padding: 0; }
   /* size cards; the add button is a round + straddling the bottom edge of each card */
   .tt-tgopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 20px; }
-  .tt-tgoc { position: relative; cursor: pointer; border: 2px solid #5A3B27; border-radius: 14px; padding: 11px 10px 24px; text-align: center; background: #2F1E14; color: #fff; font-family: var(--font-body); }
-  .tt-tgoc.on { border-color: #F2B04C; background: #43291A; }
+  .tt-tgopts:has(> .tt-tgoc:only-of-type) { grid-template-columns: 1fr; }  /* a single box takes the full width */
+  .tt-tgoc { position: relative; cursor: pointer; border: 2px solid #2F5E47; border-radius: 14px; padding: 11px 10px 24px; text-align: center; background: #183B2C; color: #fff; font-family: var(--font-body); }
+  .tt-tgoc.on { border-color: #F2B04C; background: #22503B; }
   /* ordering closed: the same "missed the cutoff, message us" note the rest of the site shows, dressed for the dark section */
-  .tt-tgmiss { margin: 0 10px 20px; padding: 12px 13px; border-radius: 12px; border: 1px dashed #5A3B27; background: #2F1E14; text-align: left; font-family: var(--font-body); }
+  .tt-tgmiss { margin: 0 10px 20px; padding: 12px 13px; border-radius: 12px; border: 1px dashed #2F5E47; background: #183B2C; text-align: left; font-family: var(--font-body); }
   .tt-tgmiss b { display: block; font-weight: 700; font-size: 13.5px; color: #FFF3DF; margin-bottom: 3px; }
-  .tt-tgmiss p { margin: 0 0 10px; font-size: 12px; line-height: 1.55; color: #cfc4ba; }
+  .tt-tgmiss p { margin: 0 0 10px; font-size: 12px; line-height: 1.55; color: #C6D6CB; }
   .tt-tgoc.off { padding-bottom: 12px; opacity: .6; cursor: default; }  /* ordering closed: still browsable, nothing to add */
   .tt-tgoh { display: flex; flex-direction: column; align-items: center; }
+  .tt-tgoh > b:empty, .tt-tgoc > small:empty { display: none; }  /* one box: no size label or per-tart price, just the price */
   .tt-tgoh > b { font-size: 14px; font-weight: 800; }
   .tt-tgoh > span { font-family: Anton, sans-serif; font-size: 27px; color: #F2B04C; line-height: 1.15; margin: 1px 0; }
-  .tt-tgoc > small { display: block; color: #cfc4ba; font-size: 11px; line-height: 1.3; }
-  .tt-tga { position: absolute; left: 50%; bottom: -19px; margin-left: -19px; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #3A2518; background: var(--accent); color: #fff; font-size: 24px; font-weight: 600; line-height: 1; padding: 0; cursor: pointer; display: grid; place-items: center; }
-  .tt-tgms { position: absolute; left: 50%; bottom: -19px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; background: #2B1B12; border: 3px solid #3A2518; border-radius: 999px; padding: 2px; white-space: nowrap; }
+  .tt-tgoc > small { display: block; color: #C6D6CB; font-size: 11px; line-height: 1.3; }
+  .tt-tga { position: absolute; left: 50%; bottom: -19px; margin-left: -19px; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #1C4433; background: var(--accent); color: #fff; font-size: 24px; font-weight: 600; line-height: 1; padding: 0; cursor: pointer; display: grid; place-items: center; }
+  .tt-tgms { position: absolute; left: 50%; bottom: -19px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; background: #143326; border: 3px solid #1C4433; border-radius: 999px; padding: 2px; white-space: nowrap; }
   .tt-tgms button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; padding: 0; line-height: 1; }
   .tt-tgms span { font-family: var(--font-body); font-weight: 800; font-size: 14px; min-width: 22px; text-align: center; }
   /* placeholder avatar, until the real picture arrives */
@@ -945,18 +950,16 @@ class Component extends DCLogic {
     // and the hb* strings in both language blocks are one self-contained, data-driven feature (previous version: git tag halloween-2026-gift-boxes).
     // Add the box ids to apps-script/Code.gs FLAVORS (with an `until` date), and redeploy Code.gs.
     // Photos: `photo` per box and `poster` per tart live in uploads/thanksgiving/. `adj` ({ x, y in % of the frame, z zoom }) nudges a photo inside the square frame.
-    this.THANKSGIVING = { endsISO:'2026-11-25T20:00:00', hideISO:'2026-11-26T23:59:59', endsLabelEn:'11/25, 8 PM', endsLabelZh:'11月25日晚8点', boxes:[
-      { id:'tgbox4', n:4, price:25, cols:2, zh:'节日礼盒 · 4 个装', en:'Holiday Box of 4', flavors:['apple','cran','pumpkin','pecan'], photo:'uploads/thanksgiving/box4.webp',
-        dZh:'节日餐桌上最经典的四种派：苹果、蔓越莓、南瓜、山核桃', dEn:'Four classic holiday pies, made bite-size: apple, cranberry, pumpkin and pecan.' },
-      { id:'tgbox6', n:6, price:35, cols:3, zh:'节日礼盒 · 6 个装', en:'Holiday Box of 6', flavors:['whip','apricot','apple','cran','pumpkin','pecan'], photo:'uploads/thanksgiving/box6.webp',
-        dZh:'经典四款再加南瓜鲜奶油和南瓜杏子。', dEn:'The four classics, plus pumpkin whipped cream and pumpkin & apricot.' }
+    // Christmas 2026 reuses the Thanksgiving component (same variable and markup). One box only; previous config: commit 32a3766.
+    // TODO: real flavors, photo per box (uploads/christmas/box4.webp) and poster per tart; confirm the order deadline and when the section hides.
+    this.THANKSGIVING = { endsISO:'2026-12-23T20:00:00', hideISO:'2026-12-25T23:59:59', endsLabelEn:'12/23, 8 PM', endsLabelZh:'12月23日晚8点', boxes:[
+      { id:'xmbox4', n:4, price:25, cols:2, zh:'圣诞礼盒 · 4 个装', en:'Christmas Box of 4', flavors:['ginger','tree','pome','apple'], photo:'uploads/christmas/box4.jpg',
+        dZh:'四款圣诞限定口味', dEn:'Four Christmas flavors in one box.' }
     ], tarts:{
-      apple:{ poster:'uploads/thanksgiving/apple.webp', adj:{ x:0, y:8.5, z:1 }, color:'#C98A2B', zh:'苹果派', en:'Apple Pie', flZh:'焦糖肉桂苹果', flEn:'Caramel Cinnamon Apple', dZh:'经典苹果派的味道：肉桂、焦糖，还有烤得软糯的苹果。', dEn:'Classic apple pie flavor: cinnamon, caramel and tender baked apples.' },
-      cran:{ poster:'uploads/thanksgiving/cran.webp', adj:{ x:0, y:7.0, z:1 }, color:'#8E2A33', zh:'蔓越莓派', en:'Cranberry Pie', flZh:'蔓越莓果酱', flEn:'Cranberry Jam', dZh:'酸酸甜甜的蔓越莓，清爽解腻，吃完大餐来一口刚刚好。', dEn:'Cranberry with just enough sweetness. The bright bite that balances a rich holiday meal.' },
-      pumpkin:{ poster:'uploads/thanksgiving/pumpkin.webp', adj:{ x:0, y:8.2, z:1 }, color:'#D9822B', zh:'南瓜派', en:'Pumpkin Pie', flZh:'南瓜香料蛋奶馅', flEn:'Spiced Pumpkin Custard', dZh:'南瓜、肉桂和一点肉豆蔻，满满都是节日的温暖。', dEn:'Pumpkin, cinnamon and a touch of nutmeg. Pure holiday comfort.' },
-      pecan:{ poster:'uploads/thanksgiving/pecan.webp', adj:{ x:0, y:9.5, z:1 }, color:'#8B5A2B', zh:'山核桃派', en:'Pecan Pie', flZh:'焦糖山核桃', flEn:'Caramel Pecan', dZh:'烤香的山核桃裹着浓郁焦糖，香甜又带点脆。', dEn:'Toasty pecans in rich caramel. Sweet, nutty, and a little crunchy.' },
-      whip:{ poster:'uploads/thanksgiving/whip.webp', pos:'50% 28%', color:'#D2A05A', zh:'南瓜鲜奶油', en:'Pumpkin Whipped Cream', flZh:'南瓜奶油', flEn:'Pumpkin Cream', dZh:'南瓜加鲜奶油，松软轻盈，给丰盛的一餐一个轻松的收尾。', dEn:'Pumpkin and cream, soft and airy. A lighter way to end a big meal.' },
-      apricot:{ poster:'uploads/thanksgiving/apricot.webp', color:'#E39A3B', zh:'南瓜杏子', en:'Pumpkin & Apricot', flZh:'南瓜杏子', flEn:'Pumpkin Apricot', dZh:'南瓜的温润甜味，遇上杏子的明亮果香，新鲜又好入口。', dEn:'Pumpkin’s cozy sweetness meets bright apricot. A new twist that’s easy to love.' }
+      ginger:{ poster:'uploads/christmas/ginger.jpg', adj:{ x:0, y:0, z:1.2 }, color:'#8B5A2B', zh:'姜饼小屋', en:'Gingerbread House', flZh:'', flEn:'', dZh:'暖暖的肉豆蔻和姜饼，咬一口就像走进圣诞小屋。', dEn:'Warm nutmeg and gingerbread. One bite and you\'re inside a cozy Christmas cottage.' },
+      tree:{ poster:'uploads/christmas/tree.jpg', adj:{ x:3, y:-3, z:1.2 }, color:'#4E7D35', zh:'圣诞树', en:'Christmas Tree', flZh:'', flEn:'', dZh:'丝滑抹茶甘纳许，茶香清新。', dEn:'Silky matcha ganache with a fresh tea finish.' },
+      pome:{ poster:'uploads/christmas/pome.jpg', adj:{ x:3, y:-12, z:1.42 }, color:'#A3262A', zh:'红石榴雪顶', en:'Pomegranate Snowcap', flZh:'', flEn:'', dZh:'奶油芝士缀满晶莹的红石榴，酸甜清爽。', dEn:'Cream cheese crowned with jewel-red pomegranate seeds. Tangy, fresh and bright.' },
+      apple:{ poster:'uploads/christmas/apple.jpg', color:'#C98A2B', zh:'肉桂苹果', en:'Cinnamon Apple', flZh:'', flEn:'', dZh:'肉桂和烤苹果，最经典的冬日组合，香甜不腻。', dEn:'Cinnamon and baked apple, the classic winter pair. Sweet but never heavy.' }
     } };
     this.THANKSGIVING.treat = { en:'a treat', zh:'小礼品' }; // the story says only "fixed flavors with a treat"; name the treat here if that ever changes
     window.TT_THANKSGIVING = this.THANKSGIVING;
@@ -1032,7 +1035,7 @@ class Component extends DCLogic {
         boxPromo:'优惠活动：任选四颗，仅需 $20！', boxPromoSub:'全口味自由混搭，四颗更划算',
         cutoffNotice:'周四9点截止下单', closedNotice:'本周预订已截止', nextWeekLabel:'下周取货', opensTag:'周六 5 PM 开放', closedNote:'下周的订单将于本周六下午 5 点开放。', breakPill:'12/4–12/5 暂停取货', breakTitle:'12月4日（周五）和 12月5日（周六）暂停取货', breakBody:'小店休息一周，这两天的所有取货时段都已关闭。12月11日（周五）和 12月12日（周六）恢复取货，订单将于 12月5日（周六）下午 5 点开放，到时见！', breakSlotTag:'暂停', breakNextOff:'12/5（周六）下午 5 点开放预订', missedTitle:'错过了截止时间，但还想本周取货？', missedBody:'给我们发微信，我们会尽量帮你安排。', missedBtn:'复制微信号', missedLink:'错过截止时间？', menuClosedTitle:'本周预订已截止', menuClosedBody:'你可以先逛逛菜单、把蛋挞加入购物车，下周的订单将于本周六下午 5 点开放。错过了截止时间、但还想本周取货？给我们发微信，我们会尽量帮你安排。', nextOff:'周六 5 PM 开放预订',
         backToBag:'\u2190 返回购物车', orderReservedTitle:'订单已预留', venmoPayBtn:(t)=>'在 Venmo 支付 '+t, venmoQrNote:'无法跳转到 Venmo？点这里', tlPay:'付款', tlPayText:(t)=>'用 Venmo 支付 '+t+'。', tlSend:'发送截图', tlSendText:(o,n,id)=>'请把订单号截图和付款截图发送至'+n+'，客服确认后即可锁定订单。', tlPickup:'取货', itemsMore:(n)=>'还有 '+n+' 款，点击展开', itemsLess:'收起', tlPickupNote:'我们会在取货当天约提前 30 分钟告知确切的到达时间和停车位置。', tlPickupText:'自取时请出示订单截图，或直接告诉我们你的 Venmo 用户名。', copyVenmo:'复制 Venmo ID', copyChannelWechat:'复制微信号', shotBtn:'保存订单到相册', shotBusy:'生成中…', shotSaved:'已保存至相册', shotHold:'长按图片，选择“存储到相册”。', shotDownload:'下载图片', shotClose:'关闭', ticketSub:'自取订单', careTitle:'保存与加热小贴士', careLines:['当天享用口感最佳。吃不完可放冰箱冷藏2-3天，吃前可复热：','微波炉：先取下锡纸壳，加热 30 秒。','烤箱 / 空气炸锅：无需取下锡纸壳，180°C（350°F）加热 3-5 分钟。'], ticketFoot:'自取时请出示订单截图，或告诉我们你的 Venmo 用户名。', yourOrderNumberLabel:'你的订单号',
-        nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'节日限定', tgSlotBadge:'节日限定', hbTitle:'节日礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过节。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
+        nextBtn:'下一步', stepBag:'确认口味', stepPickup:'选择取货时间', stepPay:'结账', hbTag:'圣诞限定', tgSlotBadge:'节日限定', hbTitle:'圣诞礼盒', hbSub:'一盒蛋挞，陪你和爱的人好好过圣诞。', hbEnds:(d,e)=>e+' 截止下单 · 还剩 '+d+' 天', hbEndsToday:(e)=>e+' 截止下单 · 仅限今天', hbClosed:(e)=>e+' 已截止下单', clearBag:'清空购物车', hbInside:'盒内口味', hbAdd:'加入购物车', hbBest:'更划算', hbFixed:'固定口味', hbEach:(p)=>p+'/个', hbTreat:(t)=>'附赠'+t, hbAddBox:(n,p)=>'加入 '+n+' 个装 · '+p, hbPieces:(n)=>n+' 个挞', pickupTitle:'取货', totalLabel:'总计', eachSuffix:'/每个', heroWordA:'现烤', heroWordB:'酥脆', heroWordC:'浓郁',
         confirm1:(t)=>'扫描上方二维码支付 '+t+'。', confirm2:(o,w)=>'将订单号 '+o+' 和付款截图发送到微信：'+w+'。', confirm3:(s,tm)=>'在 '+s+'，'+tm+' 取货。出示相册里保存的订单、订单号，或直接告诉我们你的 Venmo 用户名，我们会现场为你核实。' },
       en:{ stkFlaky:'Flaky', stkCrispy:'Crispy', stkSilky:'Silky', stkFresh:'Fresh', stkHand:'Handmade', bag:'Bag', ctaHow:'How to order', ingTitle:'INGREDIENTS', receiptDeal:'Any 4 for $20', ingAllergen:'Contains: ', heroTitle:'Handmade egg tarts with flavors from around the world.',  heroTitleA:'Asian fusion\n', heroTitleB:'egg tarts', heroTitleC:'\nevery\nweekend', heroSubtitle:'Flaky crust.\nSilky custard.', heroNote:'Baked fresh daily.\nNew flavors every week.', heroSmall:'Pre-order online \u00b7 Pickup Fridays & Saturdays only', ctaLabel:'View Menu',
         menuLabel:'The menu', menuTitle:'Something for every craving.', add:'Add',
@@ -1053,7 +1056,7 @@ class Component extends DCLogic {
         boxPromo:'Any 4 for $20!', boxPromoSub:'Mix and match any flavors. Perfect for sharing, or keeping all to yourself. We won\'t judge.',
         cutoffNotice:'Preorder closes at 9pm Thursdays', closedNotice:'Preorders closed this week', nextWeekLabel:'Next week', opensTag:'Opens Sat 5 PM', closedNote:'Orders for next week open this Saturday at 5 PM. You can pick a slot then.', breakPill:'No pickup Dec 4–5', breakTitle:'No pickup Friday 12/4 or Saturday 12/5', breakBody:'We\'re taking a short break, so every pickup slot that weekend is closed. Pickups are back Friday 12/11 and Saturday 12/12, and orders open Saturday 12/5 at 5 PM. See you then!', breakSlotTag:'Closed', breakNextOff:'Ordering opens Sat 12/5 at 5 PM', missedTitle:'Missed the cutoff but still want tarts this week?', missedBody:'Message us on Instagram and we\'ll do our best to fit you in.', missedBtn:'Copy Instagram ID', missedLink:'Missed the cutoff?', menuClosedTitle:'Preorders closed this week', menuClosedBody:'Feel free to browse and fill your bag. Orders for next week open this Saturday at 5 PM. Missed the cutoff but still want tarts this week? Message us on Instagram and we\'ll do our best to fit you in.', nextOff:'Ordering opens Sat 5 PM',
         backToBag:'\u2190 Back to bag', orderReservedTitle:'Order reserved', venmoPayBtn:(t)=>'Pay '+t+' on Venmo', venmoQrNote:'Can\'t open Venmo? Tap here', tlPay:'Pay', tlPayText:(t)=>'Pay '+t+' on Venmo.', tlSend:'Send us your screenshots', tlSendText:(o,n,id)=>'DM us a screenshot of your order and your Venmo payment on '+n+'. We\'ll confirm your order once we see them.', tlPickup:'Pickup', itemsMore:(n)=>'Show '+n+' more', itemsLess:'Show less', tlPickupNote:'On pickup day, we\'ll send the exact arrival time and parking spot about 30 minutes ahead.', tlPickupText:'Show your order screenshot at pickup, or just give us your Venmo name.', copyVenmo:'Copy Venmo ID', copyChannelWechat:'Copy Instagram ID', shotBtn:'Save order to Photos', shotBusy:'Preparing…', shotSaved:'Saved to Photos', shotHold:'Press and hold the image, then tap Save to Photos.', shotDownload:'Download image', shotClose:'Close', ticketSub:'Pickup order', careTitle:'Storing & reheating', careLines:['Egg tarts are best the day you get them. Refrigerate leftovers for up to 3 days. Reheat before serving:','Microwave: Remove the foil cup and heat for 30 seconds.','Oven or air fryer: Leave the foil cup on and bake at 350\u00b0F for 3\u20135 minutes.'], ticketFoot:'Show this at pickup, or just give us your Venmo name.', yourOrderNumberLabel:'Your order number',
-        nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'HOLIDAY SPECIAL', tgSlotBadge:'HOLIDAY SPECIAL', hbTitle:'Holiday Gift Boxes', hbSub:'A box of tarts to go with the people you love this holiday.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
+        nextBtn:'Next', stepBag:'Your bag', stepPickup:'Pickup time', stepPay:'Checkout', hbTag:'CHRISTMAS SPECIAL', tgSlotBadge:'HOLIDAY SPECIAL', hbTitle:'Christmas Gift Box', hbSub:'A box of tarts to share with the people you love this Christmas.', hbEnds:(d,e)=>'Order by '+e+' · '+d+(d===1?' day left':' days left'), hbEndsToday:(e)=>'Order by '+e+' · last day', hbClosed:(e)=>'Ordering closed '+e, clearBag:'Clear bag', hbInside:'WHAT\'S INSIDE', hbAdd:'Add to bag', hbBest:'best value', hbFixed:'fixed flavors', hbEach:(p)=>p+'/tart', hbTreat:(t)=>'+ '+t, hbAddBox:(n,p)=>'Add Box of '+n+' \u00b7 '+p, hbPieces:(n)=>n+' tarts', pickupTitle:'Pickup', totalLabel:'Total', eachSuffix:' each', heroWordA:'Fresh-Baked', heroWordB:'Flaky', heroWordC:'Rich',
         confirm1:(t)=>'Scan the QR above to pay '+t+'.', confirm2:(o,w)=>'Send your order number '+o+' and the payment screenshot to us on Instagram: '+w+'.', confirm3:(s,tm)=>'Collect at '+s+', '+tm+'. Show your saved order, your order number, or just tell us your Venmo name — we\'ll confirm you there.' },
     };
     // Customer review screenshots: { src:'uploads/reviews/01.jpg' }. Section stays hidden while this is empty.
@@ -1766,8 +1769,8 @@ class Component extends DCLogic {
       hbMissedBtnStyle: { border:'1.5px solid #F2B04C', background: this.state.copiedKey === 'missed' ? '#F2B04C' : 'transparent', color: this.state.copiedKey === 'missed' ? '#2B1B12' : '#F2B04C', fontWeight:'700', fontSize:'12.5px', padding:'7px 14px', borderRadius:'999px', cursor:'pointer', fontFamily:'var(--font-body)' },
       thanksgivingOn: new Date(HW.hideISO || HW.endsISO).getTime() > Date.now(),
       hbEndsText: !hwOpen ? L.hbClosed(hwEnd) : (hwDays <= 1 ? L.hbEndsToday(hwEnd) : L.hbEnds(hwDays, hwEnd)),
-      hbOpts: HW.boxes.map(b => { const each = '$' + (b.price / b.n).toFixed(2), q = this.state.cart[b.id] || 0; return { n:b.n, label: isZh ? b.n + ' 个装' : 'Box of ' + b.n, price: this.money(b.price),
-        l2: L.hbEach(each), addText: L.hbAdd, out: hwOpen && q === 0, inn: hwOpen && q > 0, qty: q,
+      hbOpts: HW.boxes.map(b => { const each = '$' + (b.price / b.n).toFixed(2), q = this.state.cart[b.id] || 0; const one = HW.boxes.length === 1; return { n:b.n, label: one ? '' : (isZh ? b.n + ' 个装' : 'Box of ' + b.n), price: this.money(b.price),
+        l2: one ? '' : L.hbEach(each), addText: L.hbAdd, out: hwOpen && q === 0, inn: hwOpen && q > 0, qty: q,
         cls: (b.n===hwCur.n ? 'tt-tgoc on' : 'tt-tgoc') + (hwOpen ? '' : ' off'), onSelect: () => this.setState({ hbSize:b.n }),
         onAdd: () => this.add(b.id), onInc: () => this.inc(b.id), onDec: () => this.dec(b.id) }; }),
       hbInCart: hwQty > 0, hbOutCart: hwQty === 0, hbQty: hwQty,
@@ -1986,9 +1989,9 @@ class Component extends DCLogic {
   function slideHTML(s) {
     if (s.box) {
       if (s.box.photo) return '<div class="tt-tgph"><img class="ph" src="' + s.box.photo + '" alt="' + s.box.en + '"' + imgStyle(s) + '></div>';
-      return '<div class="tt-tgph2" style="background:linear-gradient(160deg,#6b3a1e,#3a2012)"><div class="tt-tggrid" style="grid-template-columns:repeat(' + s.box.cols + ',1fr);width:62% !important;height:auto !important;background:none;padding:0">' + s.box.flavors.map(function () { return '<i style="aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.5);background:rgba(0,0,0,.14)"></i>'; }).join('') + '<i class="tt-tgrib"></i></div><span class="tagc">' + s.tag + ' \u00b7 ' + s.t + '</span></div>';
+      return '<div class="tt-tgph2" style="background:linear-gradient(160deg,#245A41,#112E21)"><div class="tt-tggrid" style="grid-template-columns:repeat(' + s.box.cols + ',1fr);width:62% !important;height:auto !important;background:none;padding:0">' + s.box.flavors.map(function () { return '<i style="aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.5);background:rgba(0,0,0,.14)"></i>'; }).join('') + '<i class="tt-tgrib"></i></div><span class="tagc">' + s.tag + ' \u00b7 ' + s.t + '</span></div>';
     }
-    if (s.ph) return '<div class="tt-tgph2" style="background:radial-gradient(circle at 50% 38%,' + s.ph.color + ',#1c110b)"><div class="av"></div><div class="nm">' + s.t + '</div><div class="fl">' + s.ph.fl + '</div></div>';
+    if (s.ph) return '<div class="tt-tgph2" style="background:radial-gradient(circle at 50% 38%,' + s.ph.color + ',#0E2519)"><div class="av"></div><div class="nm">' + s.t + '</div><div class="fl">' + s.ph.fl + '</div></div>';
     if (s.poster) return '<div class="tt-tgph"><img class="ph pp" src="' + s.poster + '" alt="' + s.t + '"' + imgStyle(s) + '></div>';
     return s.cut ? '<img class="cut" src="' + s.cut + '" alt="">' : '<img src="uploads/top/' + s.id + '.webp" alt="" style="max-width:62%">';
   }
