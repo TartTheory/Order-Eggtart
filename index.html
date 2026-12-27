@@ -30,7 +30,7 @@
   gtag('config', 'G-GLZDRJTXR8');
 </script>
 <script src="./support.js"></script>
-<script>window.TT_BUILD=1798405677;</script>
+<script>window.TT_BUILD=1798405802;</script>
 </head>
 <body>
 <noscript><h1>Tart Theory</h1><p>Handcrafted egg tarts inspired by flavors from around the world. Flaky crust, silky custard, baked fresh, new flavors every week. Pre-order online for pickup in Seattle (U District, South Lake Union) and Bellevue. Instagram: @tarttheory.eggtart</p></noscript>
@@ -357,6 +357,8 @@
   .tt-tgoh > span { font-size: 30px; margin: 0; }
   .tt-tga, .tt-tgms { position: static; transform: none; margin: 0; }
   .tt-tga { width: auto; height: auto; border: 0; border-radius: 999px; padding: 11px 22px; font-size: 0; }
+  .tt-tga { background: #F4C95D; color: #0B1030; }
+  .tt-tgms button { background: #F4C95D; color: #0B1030; }
   .tt-tga::after { content: 'Add to bag'; font: 800 15px var(--font-body); }
   [data-lang="zh"] .tt-tga::after { content: '加入购物车'; }
   .tt-tgms { border: 0; }
@@ -1001,8 +1003,6 @@ class Component extends DCLogic {
     this.THANKSGIVING.treat = { en:'a treat', zh:'小礼品' }; // the story says only "fixed flavors with a treat"; name the treat here if that ever changes
     window.TT_THANKSGIVING = this.THANKSGIVING;
     this.FLAVORS = [
-      { id:'firework', zh:'白日烟火', en:'Daylight Sparks', tagZh:'跨年限定', tagEn:'New Year\'s Eve Special', cardTag:true, boxExtra:1, descZh:'芝士绵密，清甜温柔，像白日里的烟火。', descEn:'Creamy cheese, bright and gentle. Made for the daytime sparks.', center:'#FBF3DC', edge:'#E0A33A', torched:false, price:6, img:'uploads/top/firework.webp', hideAfter:'2026-12-31T23:00:00' },
-      { id:'nyefire', zh:'跨年烟花', en:'NYE Fireworks', tagZh:'跨年限定', tagEn:'New Year\'s Eve Special', cardTag:true, boxExtra:1, descZh:'黑芝麻香浓醇厚，像午夜的夜空。', descEn:'Rich black sesame, dark and bold. Made for the midnight sky.', center:'#6B6B6B', edge:'#E0A33A', torched:false, price:6, img:'uploads/top/nyefire.webp', hideAfter:'2026-12-31T23:00:00' },
       { id:'lychee', zh:'荔枝奶酪蛋挞', en:'Lychee Cream Cheese Egg Tart', tagZh:null, tagEn:null, descZh:'新鲜荔枝，丝滑奶酪馅，玫瑰花瓣点缀，千层酥皮。', descEn:'Fresh lychee, silky cream cheese, aromatic rose petal, buttery layered crust.', center:'#F6E1DC', edge:'#D99C92', torched:false, price:6, img:'uploads/poster-82d88b98.jpg' },
       { id:'chestnut', zh:'栗子蛋挞', en:'Chestnut Egg Tart', tagZh:'新品', tagEn:'New', descZh:'栗子，栗子泥，嫩滑蛋奶馅，千层酥皮。', descEn:'Whole chestnut, chestnut puree, silky egg custard, buttery layered crust.', center:'#D4AD78', edge:'#9C7340', torched:false, price:6, img:'uploads/poster-1d724995.jpg' },
       { id:'osmanthus', zh:'桂花酒酿蛋挞', en:'Osmanthus Rice Wine Egg Tart', tagZh:'新品', tagEn:'New', descZh:'桂花蜜，酒酿，糯米丸子，嫩滑蛋奶馅，千层酥皮。', descEn:'Osmanthus honey, rice wine, glutinous rice balls, silky egg custard, buttery layered crust.', center:'#F0DDA0', edge:'#C08A2E', torched:false, price:6, img:'uploads/poster-05bb7c6c.jpg' },
@@ -1119,7 +1119,6 @@ class Component extends DCLogic {
       oreo:{ zh:['\u5927\u8c46'], en:['soy'] },
       soymilk:{ zh:['\u5927\u8c46'], en:['soy'] },
       blacksesame:{ zh:['\u829d\u9ebb'], en:['sesame'] },
-      nyefire:{ zh:['\u829d\u9ebb'], en:['sesame'] },
       chestnut:{ zh:['\u575a\u679c'], en:['tree nuts'] },
     };
     // Short ingredient lines shown under each menu card.
@@ -1140,8 +1139,6 @@ class Component extends DCLogic {
       lavachoc:{ zh:'巧克力 · 可可 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Chocolate · Cocoa · Egg · Milk · Heavy whipping cream · Butter' },
       chestnut:{ zh:'栗子 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Chestnut · Egg · Milk · Heavy whipping cream · Butter' },
       matchamochi:{ zh:'黑巧甘纳许 · 抹茶甘纳许 · 糯米麻薯 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Dark chocolate ganache · Matcha ganache · Glutinous rice mochi · Egg · Milk · Heavy whipping cream · Butter' },
-      firework:{ zh:'奶油奶酪 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Cream cheese · Egg · Milk · Heavy whipping cream · Butter' },
-      nyefire:{ zh:'黑芝麻酱 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Black sesame paste · Egg · Milk · Heavy whipping cream · Butter' },
       lavacheese:{ zh:'奶油奶酪 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Cream cheese · Egg · Milk · Heavy whipping cream · Butter' },
       corn:{ zh:'玉米 · 玉米卡仕达 · 鸡蛋 · 牛奶 · 淡奶油 · 黄油', en:'Corn · Corn custard · Egg · Milk · Heavy whipping cream · Butter' },
     };
