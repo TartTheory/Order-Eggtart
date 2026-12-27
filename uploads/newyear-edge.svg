@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="40" viewBox="0 0 360 40">
+  <defs>
+    <g id="b1" stroke-linecap="round" stroke-width="2.4">
+      <g stroke="#F4C95D"><path d="M0-15V-6M0 6V15M-15 0H-6M6 0H15M-10.6-10.6l6.4 6.4M4.2 4.2l6.4 6.4M10.6-10.6l-6.4 6.4M-4.2 4.2l-6.4 6.4"/></g>
+      <g fill="#fff" stroke="none"><circle r="2.6"/><circle cx="0" cy="-19" r="1.6"/><circle cx="0" cy="19" r="1.6"/><circle cx="-19" cy="0" r="1.6"/><circle cx="19" cy="0" r="1.6"/></g>
+    </g>
+    <g id="b2" stroke-linecap="round" stroke-width="2.2">
+      <g stroke="#FF5C8A"><path d="M0-12V-5M0 5V12M-12 0H-5M5 0H12M-8.5-8.5l4.5 4.5M4 4l4.5 4.5M8.5-8.5L4-4M-4 4l-4.5 4.5"/></g>
+      <g fill="#FFD6E3" stroke="none"><circle r="2"/><circle cy="-16" r="1.4"/><circle cy="16" r="1.4"/><circle cx="-16" r="1.4"/><circle cx="16" r="1.4"/></g>
+    </g>
+    <g id="b3" stroke-linecap="round" stroke-width="2.2">
+      <g stroke="#5FD3F3"><path d="M0-11V-4M0 4V11M-11 0H-4M4 0H11M-7.8-7.8l4 4M3.8 3.8l4 4M7.8-7.8l-4 4M-3.8 3.8l-4 4"/></g>
+      <g fill="#fff" stroke="none"><circle r="1.8"/></g>
+    </g>
+    <g id="st"><path d="M0-5L1.4-1.4L5 0L1.4 1.4L0 5L-1.4 1.4L-5 0L-1.4-1.4Z" fill="#fff"/></g>
+  </defs>
+  <use href="#b1" x="30" y="20"/><use href="#st" x="64" y="12"/><use href="#b2" x="98" y="22"/><use href="#st" x="130" y="30"/>
+  <use href="#b3" x="160" y="16"/><use href="#b1" x="206" y="22"/><use href="#st" x="240" y="10"/><use href="#b3" x="268" y="24"/>
+  <use href="#b2" x="304" y="16"/><use href="#st" x="338" y="26"/>
+</svg>

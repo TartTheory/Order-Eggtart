@@ -25,7 +25,8 @@ var FLAVORS = [
   { id: 'xmtree', name: 'Matcha Christmas Tree Tart', price: 6, until: '2026-12-26' }, // in the any-4 deal it counts as $6 (+$1, so that box is $21)
   { id: 'xmbox4', name: 'Christmas Box of 4', price: 25, until: '2026-12-25' },
   { id: 'firework', name: 'Daylight Sparks', price: 6, until: '2027-01-01' },
-  { id: 'nyefire', name: 'NYE Fireworks', price: 6, until: '2027-01-01' }
+  { id: 'nyefire', name: 'NYE Fireworks', price: 6, until: '2027-01-01' },
+  { id: 'nyebox2', name: 'New Year Eve Box of 2', price: 12, until: '2026-12-31' }
 ];
 
 // The flavors/boxes that are currently on sale (limited items drop off after their `until` date).
