@@ -30,7 +30,7 @@
   gtag('config', 'G-GLZDRJTXR8');
 </script>
 <script src="./support.js"></script>
-<script>window.TT_BUILD=1798405802;</script>
+<script>window.TT_BUILD=1798480471;</script>
 </head>
 <body>
 <noscript><h1>Tart Theory</h1><p>Handcrafted egg tarts inspired by flavors from around the world. Flaky crust, silky custard, baked fresh, new flavors every week. Pre-order online for pickup in Seattle (U District, South Lake Union) and Bellevue. Instagram: @tarttheory.eggtart</p></noscript>
@@ -381,6 +381,7 @@
     .tm-bar + div { order: 2; }
     .tm-link { padding: 6px 14px; }
   }
+  @media (max-width: 859px) { .tm-bar { border-top: 1px solid var(--line); margin-top: 4px; } .tm-link { font-size: clamp(9.5px,2.9vw,12px); } }
 </style>
 </helmet>
 
@@ -411,11 +412,11 @@
       <sc-if value="{{ thanksgivingOn }}" hint-placeholder-val="">
       <button type="button" class="tm-link" data-go="tt-thanksgiving"><sc-if value="{{ isZh }}" hint-placeholder-val="">跨年礼盒</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">NYE Box</sc-if></button>
       </sc-if>
-      <button type="button" class="tm-link" data-go="tt-menu"><sc-if value="{{ isZh }}" hint-placeholder-val="">菜单</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">Menu</sc-if></button>
+      <button type="button" class="tm-link" data-go="tt-menu"><sc-if value="{{ isZh }}" hint-placeholder-val="">本周口味</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">Flavors</sc-if></button>
       <button type="button" class="tm-link" data-go="tt-how"><sc-if value="{{ isZh }}" hint-placeholder-val="">如何下单</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">How to Order</sc-if></button>
-      <button type="button" class="tm-link" data-go="tt-reviews"><sc-if value="{{ isZh }}" hint-placeholder-val="">好评</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">Reviews</sc-if></button>
-      <button type="button" class="tm-link" data-go="tt-faq"><sc-if value="{{ isZh }}" hint-placeholder-val="">问答</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">FAQ</sc-if></button>
-      <button type="button" class="tm-link" data-go="tt-contact"><sc-if value="{{ isZh }}" hint-placeholder-val="">联系</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">Contact</sc-if></button>
+      <button type="button" class="tm-link" data-go="tt-reviews"><sc-if value="{{ isZh }}" hint-placeholder-val="">顾客好评</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">Reviews</sc-if></button>
+      <button type="button" class="tm-link" data-go="tt-faq"><sc-if value="{{ isZh }}" hint-placeholder-val="">常见问题</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">FAQ</sc-if></button>
+      <button type="button" class="tm-link" data-go="tt-contact"><sc-if value="{{ isZh }}" hint-placeholder-val="">联系我们</sc-if><sc-if value="{{ !isZh }}" hint-placeholder-val="{{ true }}">Contact</sc-if></button>
     </div>
   </nav>
 
